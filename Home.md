@@ -6,6 +6,7 @@ This project uses the following projects for homebrew development:
 
 * [devkitPro](https://github.com/devkitPro)   
 * [ctrulib](https://github.com/smealum/ctrulib)   
+* [citro3d](https://github.com/fincs/citro3d)   
 * [Citra3DS emulator](https://github.com/citra-emu/citra)  
 
 devkitPro is used for obtaining a C/C++ compiler to compile written codes into a binary file. The binary file requires ctrulib in order for Citra3DS emulator to read and understand the binary file's contents and data.
