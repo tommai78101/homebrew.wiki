@@ -7,6 +7,10 @@ Testing homebrew stuffs.
 
 This project uses Eclipse C/C++ for homebrew application development, and Citra 3DS emulator for homebrew debugging/testing.
 
+### Commit Link
+
+https://github.com/tommai78101/homebrew/commit/ff587b7520969e5b235cbf7e4ad2964004f33389
+
 ### Purpose
 
 To fix lighting issues on the 2 rotating cubes. To understand Picasso language for PICA200 graphics chip. For more information, please read [the (currently inaccurate) manual of Picasso Shader Lanuage for PICA200.](https://github.com/fincs/picasso/blob/master/Manual.md)
