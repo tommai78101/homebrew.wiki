@@ -7,6 +7,10 @@ Testing homebrew stuffs.
 
 This project uses Eclipse C/C++ for homebrew application development, and Citra 3DS emulator for homebrew debugging/testing.
 
+### Commit Link
+
+https://github.com/tommai78101/homebrew/commit/eed1d0621d22f6b9fc22f2ae54126b1aa9b1fcf8
+
 ### Purpose
 
 To display 2 fully rotating 3D cube models. To understand how to handle vertex buffers and iterating through a list of entities to update and render them.
