@@ -4,6 +4,10 @@ Testing homebrew stuffs.
 
 This project uses Eclipse C/C++ for homebrew application development, and Citra 3DS emulator for homebrew debugging/testing.
 
+### Commit Link
+
+https://github.com/tommai78101/homebrew/commit/d49545deb9fc1d3b430e16af29b6a19f711476b1
+
 ### Purpose
 
 Display working 3D cube model, with the flexible Console outputs still enabled. Core engine is now running perfectly fine.
