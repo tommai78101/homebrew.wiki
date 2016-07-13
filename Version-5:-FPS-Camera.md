@@ -13,7 +13,7 @@ https://github.com/tommai78101/homebrew/commit/892e7cb40774654e1b3275d455c1dc9fa
 
 ### Notes
 
-* Manual of Picasso Shader Lanuage for PICA200.](https://github.com/fincs/picasso/blob/master/Manual.md)
+* [Manual of Picasso Shader Lanuage for PICA200.](https://github.com/fincs/picasso/blob/master/Manual.md)
 
 ### Purpose
 
