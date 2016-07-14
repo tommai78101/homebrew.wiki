@@ -7,6 +7,10 @@ Testing homebrew stuffs.
 
 This project uses Eclipse C/C++ for homebrew application development, and Citra 3DS emulator for homebrew debugging/testing.
 
+### Commit Link
+
+https://github.com/tommai78101/homebrew/commit/89b0b2eb167b72c19e918aa6e796342e02b06db2
+
 ### Notes
 
 * [Manual of Picasso Shader Lanuage for PICA200.](https://github.com/fincs/picasso/blob/master/Manual.md)
