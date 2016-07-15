@@ -30,7 +30,7 @@ Controls:
 
 ### Results
 
-![](http://i.imgur.com/qPnfeEW.png)
+![](http://i.imgur.com/K63sUHe.png)
 
 ### Building
 
