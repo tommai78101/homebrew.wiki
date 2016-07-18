@@ -23,6 +23,7 @@ Citra 3DS Qt result:
 
 ### Known Issue
 
+* **(July 18, 2016):** Application will crash when quitting (by pressing Start button). Later versions do not have this issue.
 * Do not run with citra.exe (Non-Qt build), as it does not support hardware rendering nor is it configurable.
 
 ![](http://i.imgur.com/fIGscMk.png)
