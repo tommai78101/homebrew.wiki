@@ -9,7 +9,7 @@ This project uses Eclipse C/C++ for homebrew application development, and Citra 
 
 ### Commit Link
 
-https://github.com/tommai78101/homebrew/commit/c216ebeceae7d3a78d31b459bc0258c4a23c3150
+https://github.com/tommai78101/homebrew/tree/c216ebeceae7d3a78d31b459bc0258c4a23c3150
 
 ### Notes
 
