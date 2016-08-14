@@ -85,6 +85,14 @@ And here's the definitions for all functions we have in the Output class thus fa
 
 We first push the text message we pass in, as we call upon the function, into the vector container. Then, once the size of the vector container exceeds a certain amount of messages (here, the threshold is 29 units because of the constraints in space size.)
 
-So, we now have a pretty basic Output class. But that's only for writing code to satisfy our "milestone purpose". The following code is your main code for use with the Output class.
+Going forward, we now have a pretty basic Output class. We can then move on to creating our main code application to run and use our Output class. The following is the main application code, that ties in the essential features we need to use in order to run it on Citra emulator.
 
-(To be continued. I need sleep!)
+     #include "main.h"
+
+     int main() {
+     	gfxInitDefault();
+     	gfxExit();
+     	return 0;
+     }
+
+That's very essential, isn't it? We first need to initialize the graphics using the default configurations, which is provided by the CTR Utility library (known as libctru, or ctrulib). ^[[1](http://smealum.github.io/ctrulib/gfx_8h.html#a236a005ae029247c8bfe4a4a649206fc)] ^[[2](http://smealum.github.io/ctrulib/gfx_8h.html#aa446ccfdfdd4c575e648956ae96f2a3b)] After we have initialized the graphics, we then need to call on its counterpart, called to uninitialize the graphics, before exiting the application. 
