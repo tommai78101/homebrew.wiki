@@ -92,10 +92,7 @@ First, let's set up the header files. I used a root header structure, where the 
 Crappy graph as follows, showing how my header files are structured:
 
 ![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-01-header.png)
-
 Subsequent tutorial articles will refer to this type of header structure, since that's how my code is written in the first place. You can look up the source code from the Commit Link at the top of this wiki article, if you don't know how it is written. Moving on to the source code!
-
-     #include "main.h"
 
      int main() {
      	gfxInitDefault();
@@ -105,5 +102,50 @@ Subsequent tutorial articles will refer to this type of header structure, since 
 
 That's very essential, isn't it? We first need to initialize the graphics using the default configurations, which is provided by the CTR Utility library (known as libctru, or ctrulib). After we have initialized the frame buffers with [[gfxInitDefault()](http://smealum.github.io/ctrulib/gfx_8h.html#a236a005ae029247c8bfe4a4a649206fc)], we then need to call on its counterpart, [[gfxExit()](http://smealum.github.io/ctrulib/gfx_8h.html#aa446ccfdfdd4c575e648956ae96f2a3b)], called to uninitialize the graphics, before exiting the application. The links provided will link you to the sections in the CTRU library documentation explaining what it does. Remember to browse around there for other useful functions you may use in the future.
 
-After doing this, we need to obtain the actual Console object, [PrintConsole](http://smealum.github.io/ctrulib/structPrintConsole.html).
+After doing this, we need to obtain the actual Console object, [PrintConsole](http://smealum.github.io/ctrulib/structPrintConsole.html). 
 
+    int main() {
+    	gfxInitDefault();
+    	PrintConsole bottomScreen;
+    	consoleSelect(consoleInit(GFX_BOTTOM, &bottomScreen));
+    	gfxExit();
+    	return 0;
+    }
+
+We first declare a `PrintConsole` object. I'm using the bottom screen as the main output screen, because we will later be using more interesting things for the top screen. We then pass in a reference to the `PrintConsole` object, and marking it as `GFX_BOTTOM` to the [consoleInit()](http://smealum.github.io/ctrulib/console_8h.html#a8e014e84f81ff901ca62d7669a8c8de8). This function returns a pointer to the initialized `PrintConsole` object, so we continue to pass the same pointer to [consoleSelect()](http://smealum.github.io/ctrulib/console_8h.html#ac2f9e3b09fe2b65e02598ed556d9e10f) to select the `PrintConsole` for active message printing. Now, all of our output calls, be it `std::printf()` or `std::cout()`, will be forwarded over to the `PrintConsole` and display the string messages we want.
+
+Moving on, this is our main application loop:
+
+    int main() {
+    	gfxInitDefault();
+    	PrintConsole bottomScreen;
+    	consoleSelect(consoleInit(GFX_BOTTOM, &bottomScreen));
+    	
+    	while (aptMainLoop()){
+    		hidScanInput();
+    		u32 downEvent = hidKeysDown();
+    		u32 heldEvent = hidKeysHeld();
+    		if ((downEvent & KEY_START) || (heldEvent & KEY_START)){
+    			break;
+    		}
+    		else if ((downEvent & KEY_A) || (heldEvent & KEY_A)){
+    			count++;
+    			std::stringstream s;
+    			s << "Hello world. Count: " << count;
+    			output.print(s.str());
+    		}
+    		else if (downEvent & KEY_B){;
+    			output.setReverseFlag(!output.getReverseFlag());
+    			std::stringstream s;
+    			s << "Reversing output direction to " << (output.getReverseFlag() == 1 ? "TRUE" : "FALSE") << ".";
+    			output.print(s.str());
+    			output.printAll();
+    		}
+    		gspWaitForVBlank();
+    	}
+    	
+    	gfxExit();
+    	return 0;
+    }
+
+A basic application executes their processes through a feedback loop that polls and handles events passed in. You can see that we start by checking the [aptMainLoop()](http://smealum.github.io/ctrulib/apt_8h.html#a84808c36d9a8c389896ecf241c7f89cb) which helps us to process the current Applet service status. You can start to imagine there's a constant feedback loop going on, polling for events at every tick. For each loop iteration, we scan for any user inputs via [hidScanInput()](http://smealum.github.io/ctrulib/hid_8h.html#abbbf0e1f3a79a75e459e19f85a66bee6) to poll from the Human Interface Device input controls.
