@@ -76,7 +76,7 @@ And here's the definitions for all functions we have in the Output class thus fa
     Output::~Output() {
     }
     
-    void Output::print(std::string message){
+    void Output::print(const std::string& message){
     	this->messageLog.push_back(message);
     	if (this->messageLog.size() > 29){
     		this->messageLog.erase(this->messageLog.begin());
