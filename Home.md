@@ -1,6 +1,8 @@
-This wiki contains the history of this project. Please browse the sidebar on your right.
+## Brief Introduction
 
-Each page title explains important milestones for the duration of this project's active development.
+This wiki is a Citro3D programming tutorial, and also contains milestones this project has reached thus far. Please browse the sidebar on your right to view the source codes. The source codes have been commented with descriptions to guide you through.
+
+Each page title, listed with the version number, explains what important milestone for that particular commit does, for the duration of this project's active development.
 
 This project uses the following projects for homebrew development:
 
@@ -12,3 +14,22 @@ This project uses the following projects for homebrew development:
 devkitPro is used for obtaining a C/C++ compiler to compile written codes into a binary file. The binary file requires ctrulib in order for Citra3DS emulator to read and understand the binary file's contents and data. citro3d is a library wrapper for communicating with PICA200 graphics card, and is emulated by Citra3DS.
 
 For this project, it is merely an educational homework assignment, written to understand software development and the process of overcoming technical limitations, by reaching certain milestones in a linear fashion. This project is not, will not, and should not be used for-profit and for commercial/business purposes.
+
+Special thanks to those who helped with the code, mostly with contributing to the Citro3D library, in alphabetical order:
+
+Cruel`, fincs, Koopa, mtheall, profi200, smea, Starry2001, wedr, yellows8
+
+## Instructions
+
+To start reading the tutorial, click on the link in the sidebar on your right hand side. All articles will be written in the following format:
+
+* Brief Introduction
+* Purpose
+* Commit Link, which you can browse the particular commit's source code without worrying about new changes being added to the master branch.
+* Picture. Usually, it will be in PNG format, but sometimes, having it animated in GIF is preferred.
+* Instructions on how to compile the source code.
+* Written article explaining the codes. (WIP)
+
+This last part, marked with (WIP), meant there will be errors and unclear parts meant to explain more clearly about the code. Please do not hesitate and file an Issues report to this repository regarding about the Wiki articles, and/or the source codes. Known issues will be further explained in this section, as well as some personal thoughts respectively if it warrants it.
+
+Please feel free to share this repository to anyone who is interested in learning Citro3D programming. Good luck, have fun!
