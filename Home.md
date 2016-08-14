@@ -30,8 +30,8 @@ To start reading the tutorial, click on the link in the sidebar on your right ha
 * Commit Link, which you can browse the particular commit's source code without worrying about new changes being added to the master branch.
 * Picture. Usually, it will be in PNG format, but sometimes, having it animated in GIF is preferred.
 * Instructions on how to compile the source code.
-* **Written article explaining the codes. (WIP)**
+* **Written article explaining the codes. (Work-In-Progress)**
 
-This last part, marked with (WIP), meant there will be errors (spelling, grammar, logic, etc.) and unclear parts meant to explain more clearly about the code. Please do not hesitate and file an Issues report to this repository regarding about the Wiki articles, and/or the source codes. Known issues will be further explained in this section, as well as some personal thoughts respectively if it warrants it.
+This last part, marked with (Work-In-Progress), meant there will be errors (spelling, grammar, logic, etc.) and unclear parts meant to explain more clearly about the code. This part is currently being written by the author as if it is a book. Please do not hesitate and file an Issues report to this repository regarding about the Wiki articles, and/or the source codes. Known issues will be further explained in this section, as well as some personal thoughts respectively if it warrants it.
 
 Please feel free to share this repository to anyone who is interested in learning Citro3D programming. Good luck, have fun!
