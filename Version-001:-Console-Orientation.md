@@ -290,25 +290,56 @@ So, do we do it? We "trick" the user by first specifying the text cursor positio
 
     static inline std::string text(int row, int column, std::string message, int color = 37) {
     	std::stringstream ss;
-    	ss << "\x1b[" << row << ";" << column << "H";
-    	ss << "\x1b[" << color << "m";
+    	ss << "\x1b[" << row << ";" << column << "H";     //Changes the text cursor position.
+    	ss << "\x1b[" << color << "m";                    //Changes the text color.
     	ss << message;
-    	ss << "\x1b[" << 37 << "m";
+    	ss << "\x1b[" << 37 << "m";                       //Resets the text color to white.
     	std::cout << ss.str() << std::endl;
     	return ss.str();
     }
 
-`PrintConsole` supports [CSI Codes](https://en.wikipedia.org/wiki/ANSI_escape_code#CSI_codes), which is helpful for setting where the text cursor is to be positioned, and set the desired text colors.
+`PrintConsole` supports [CSI Codes](https://en.wikipedia.org/wiki/ANSI_escape_code#CSI_codes), which is helpful for setting where the text cursor is to be positioned, and set the desired text colors. The `\x1b` is the ESC character code, to tell `PrintConsole` this is an Escape Code. The comments above show the syntax for doing the specified operations. 
 
-I could have done this:
+Why do I need to do a static inline with a `std::stringstream` buffer? I could have done this:
 
     void DO_NOT_DO_THIS(){
     	std::cout << "\x1b[" << 10 << ";" << 6 << "H" << "Hello world." << std::endl;
     }
 
-But it will cause problems, such as this:
+But it will cause problems, which looks like this:
 
 ![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-03-error.png)
 
+You have to convert all of the text into std::string(), and then gracefully let the `std::stringstream` handle the encoding from `char` to `std::string`. I could be wrong here, but it's a nice precaution to take.
 
+With the required knowledge for printing text messages at any positions, we can now go back to the `Output` class and add this in:
+
+    //Some codes...
+    void Output::clear() {
+    	while (!this->messageLog.empty()){
+    		this->messageLog.erase(this->messageLog.begin());
+    	}
+    }
+    
+    //<------------  ADD THIS IN BELOW ------------->
+    void Output::printAll(){
+    	//Max rows count = 29.
+    	consoleClear();
+    	if (this->inReverse){
+    		for (size_t i = 0; i < this->messageLog.size(); i++){
+    			text(i, 0, this->messageLog[this->messageLog.size() - i - 1]);
+    		}
+    	}
+    	else {
+    		for (size_t i = 0; i < this->messageLog.size(); i++){
+    			text(i, 0, this->messageLog[i]);
+    		}
+    	}
+    }
+    //<------------  ADD THIS IN ABOVE ------------->
+    
+    void Output::setReverseFlag(const bool value){
+    	this->inReverse = value;
+    }
+    //Some codes...
 
