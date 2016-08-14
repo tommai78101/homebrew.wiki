@@ -171,3 +171,13 @@ After creating both rendering targets (or one target, if you choose not to enabl
         //Scene initialization
         this->SceneInitialize();
     }
+
+`C3D_RenderTargetSetOutput()` is used to set the rendering targets to output to the screen. We set both the `leftTarget` and the `rightTarget` to the left and right stereoscopic eye screen with the COMMON_DISPLAY_TRANSFER_FLAGS set. If you're using one rendering target, by default, it should be set to output to the screen with the GFX_LEFT, or the left stereoscopic eye screen. The COMMON_DISPLAY_TRANSFER_FLAGS is as follows:
+
+* [GX_TRANSFER_FLIP_VERT(0)](http://smealum.github.io/ctrulib/gx_8h.html#a19b4c4ad91299256a7c285e9ba7673b9) - Creates a transfer vertical flip flag. We disable this for now.
+* [GX_TRANSFER_OUT_TILED(0)](http://smealum.github.io/ctrulib/gx_8h.html#af921823b2f2e0cfcd521bea00a2b07b5) - Creates a transfer tiled output flag. We disable this for now.
+* [GX_TRANSFER_RAW_COPY(0)](http://smealum.github.io/ctrulib/gx_8h.html#a8a13b70de5fd2429358b11e384f94964) - Creates a transfer raw copy flag. We disable this for now.
+* [GX_TRANSFER_IN_FORMAT(GX_TRANSFER_FMT_RGBA8)](http://smealum.github.io/ctrulib/gx_8h.html#ae325a34e9b8fb5288de35ee469dfe214) - Creates a transfer input format flag. We set the flag to use GX_TRANSFER_FMT_RGBA8.
+* [GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGBA8)](http://smealum.github.io/ctrulib/gx_8h.html#ab80b0d3eac6026af376128823e1ef8b6) - Creates a transfer output format flag. We set the flag to use GX_TRANSFER_FMT_RGBA8.
+* [GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO)](http://smealum.github.io/ctrulib/gx_8h.html#aaa2327272dfcbc724f4c1d09aa60cd45) - Creates a transfer scaling flag. We set the flag to not use any anti-aliasing modes.
+
