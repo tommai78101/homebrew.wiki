@@ -63,7 +63,7 @@ Let's go ahead and implement a `print()` function for the Output class, so we ha
     	std::vector<std::string> messageLog;
     	
     public:
-    	void print(std::string message);
+    	void print(const std::string& message);
     	Output();
     	~Output();
     };
@@ -196,7 +196,7 @@ Let's go ahead and add `print()`, `clear()`, `setReverseFlag()`, and `getReverse
     public:
     	Output();
     	~Output();
-    	void print(std::string message);
+    	void print(const std::string& message);
     	void clear();
     	void setReverseFlag(const bool value);
     	bool getReverseFlag() const;
@@ -214,7 +214,7 @@ Let's add code to these new functions in a separate source file. We'll call it `
     	this->clear();
     }
     
-    void Output::print(std::string message){
+    void Output::print(const std::string& message){
     	this->messageLog.push_back(message);
     	if (this->messageLog.size() > 29){
     		this->messageLog.erase(this->messageLog.begin());
@@ -324,7 +324,7 @@ With the required knowledge for printing text messages at any positions, we can 
     public:
     	Output();
     	~Output();
-    	void print(std::string message);
+    	void print(const std::string& message);
     	void clear();
     	void printAll();   //  <-------------------  THIS LINE HERE!
     	void setReverseFlag(const bool value);
