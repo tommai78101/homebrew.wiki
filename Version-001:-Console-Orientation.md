@@ -151,7 +151,7 @@ When a user presses the A button, we send out a text message that counts how man
 
 Finally, we need to call upon [gspWaitforVBlank()](http://smealum.github.io/ctrulib/gsp_8h.html#abf0a992835649b5fe90e95d8a58b8c45) in order to tell the Graphics Service Provider to wait, and to give the `PrintConsole` object the resources to refresh itself. In other words, we are pausing ourselves to share the execution thread to the `PrintConsole` object for it to do its things. Once all of this is done, we loop back to the top of our feedback loop and repeat everything mentioned.
 
-## Flipping the Console Orientation!
+## Object Creating
 
 Now that we have a basic application running, it is time to move on to work on the Output class, and try to incorporate a bare-bone Core Engine, the game engine that will power our Citro3D application. We first need to declare and set up our Output class like this:
 
@@ -238,5 +238,49 @@ Let's add code to these new functions in a separate source file. We'll call it `
 
 Both the constructor and destructor call upon `clear()` to clear out remaining string values stored in our `messageLog` vector container. When we call on `print()`, we push the string message to our `messageLog`, and then check if the size of the vector container is over 29. 29 is the maximum number of rows of string values that the bottom screen of the Citra emulator can display at any given time. This "magic" number is not defined anywhere in the CTRU library, so feel free to set a #define or `const` statement. `clear()` erases all traces of the string values stored in the `messageLog`. The setter and getter, `...ReverseFlag()` sets the class Boolean member, `inReverse`, and gets the value.
 
-Wait a minute. Why isn't there any `std::printf()` or `std::cout` function to be seen?
+Wait a minute! Why isn't there any `std::printf()` or `std::cout` function to be seen? Earlier on, I mentioned we will be implementing a bare-bone Core Engine. This Core engine will help us manage the `Output` object, and print out the string values that we gave.
+
+Let's start with creating the structure of our Core engine in the header file, `engine.h`. I'm naming it Core, to represent the "core" functionalities for a Citro3D game. Feel free to name the engine and the header file to however you want.
+
+    	class Core {
+    	private:
+    		Output* output;
+    		
+    	public:
+    		Core(Output* output);
+    		~Core();
+    		void Update(u32 keyDown);
+    	};
+
+Why are we keeping pointers? Remember how I mentioned about the file structure, and how I am going with a centralized common header structure? The downside to this is there will be conflicts with the compiler linking process. It's easier to use forward declarations and pointers/references when using such source code structure, than to work with the conflicting linking errors I had to endure. Later versions of this homebrew application will have more serious linking conflicts, and it is not a happy thing to encounter.
+
+We first pass in a pointer to the `Output` object via the constructor. And then we can use `Update()` in our main feedback loop to poll for input events.
+
+The Core engine's source code is as follows:
+
+    #include "core.h"
+    
+    Core::Core(Output* out){
+    	this->output = out;
+    	this->output->print("Initializing core.");
+    }
+    
+    Core::~Core(){
+    	this->output->print("Deinitializing core.");
+    }
+    
+    void Core::Update(u32 keyDown){
+    }
+
+Yes, it is that *bare-boned*.
+
+We are only making the `Core` engine to call on `print()` to the `Output` object, so nothing significant is shown. However, this also shows the most important aspect in our game engine architecture, the initialization phase, the update phase, and the exit phase. **The Initialization Phase** is typically the phase where you load and initialize your game objects. **The Update Phase** is where you update each and every game objects you have loaded into your game engine. Game logic, physics, rendering, conditions checking, etc., all happens here in the Update Phase. And finally, **The Exit Phase** is where you delete loaded game objects, free up memory and resources, and do some finalizing touches before exiting the application and processes. 
+
+This is your game engine, and you are free to experiment and extend features within. Most importantly, is the 3 Phases must be present in your game engine, so your application will be easier to work with.
+
+Now, we can start handling the Console Orientation!
+
+## Flipping the Console!
+
+You
 
