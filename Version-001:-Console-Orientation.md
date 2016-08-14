@@ -54,5 +54,37 @@ When we think about the Console, we should be not be thinking about some video g
     	~Output();
     };
 
-We have a vector container, messageLog, that stores string values. The vector container is useful in that it can increase/decrease the list array size dynamically at run-time. We would no longer have to worry about fixed-size arrays and having to implementing the hassle of copying arrays.
+Going from top to bottom, we have a vector container, messageLog, that stores string values. The vector container is useful in that it can increase/decrease the list array size dynamically at run-time. We would no longer have to worry about fixed-size arrays and having to implementing the hassle of copying arrays. We also specified the constructor and destructor, but we don't have a use case yet. It is recommended to type out the constructor and destructor for completeness and a reminder, telling you what you need to do to handle the data when it's initialized and uninitialized.
 
+Let's go ahead and implement a `print()` function for the Output class, so we have some actions that we can call upon. This function takes in a string value, and returns nothing, since it is mostly a pure action call.
+
+    class Output {
+    private:
+    	std::vector<std::string> messageLog;
+    	
+    public:
+    	void print(std::string message);
+    	Output();
+    	~Output();
+    };
+
+And here's the definitions for all functions we have in the Output class thus far:
+
+    Output::Output() {
+    }
+    
+    Output::~Output() {
+    }
+    
+    void Output::print(std::string message){
+    	this->messageLog.push_back(message);
+    	if (this->messageLog.size() > 29){
+    		this->messageLog.erase(this->messageLog.begin());
+    	}
+    }
+
+We first push the text message we pass in, as we call upon the function, into the vector container. Then, once the size of the vector container exceeds a certain amount of messages (here, the threshold is 29 units because of the constraints in space size.)
+
+So, we now have a pretty basic Output class. But that's only for writing code to satisfy our "milestone purpose". The following code is your main code for use with the Output class.
+
+(To be continued. I need sleep!)
