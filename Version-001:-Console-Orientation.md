@@ -112,7 +112,7 @@ After doing this, we need to obtain the actual Console object, [PrintConsole](ht
     	return 0;
     }
 
-We first declare a `PrintConsole` object. I'm using the bottom screen as the main output screen, because we will later be using more interesting things for the top screen. We then pass in a reference to the `PrintConsole` object, and marking it as `GFX_BOTTOM` to the [consoleInit()](http://smealum.github.io/ctrulib/console_8h.html#a8e014e84f81ff901ca62d7669a8c8de8). This function returns a pointer to the initialized `PrintConsole` object, so we continue to pass the same pointer to [consoleSelect()](http://smealum.github.io/ctrulib/console_8h.html#ac2f9e3b09fe2b65e02598ed556d9e10f) to select the `PrintConsole` for active message printing. Now, all of our output calls, be it `std::printf()` or `std::cout()`, will be forwarded over to the `PrintConsole` and display the string messages we want.
+We first declare a `PrintConsole` object. I'm using the bottom screen as the main output screen, because we will later be using more interesting things for the top screen. We then pass in a reference to the `PrintConsole` object, and marking it as `GFX_BOTTOM` to the [consoleInit()](http://smealum.github.io/ctrulib/console_8h.html#a8e014e84f81ff901ca62d7669a8c8de8). This function returns a pointer to the initialized `PrintConsole` object, so we continue to pass the same pointer to [consoleSelect()](http://smealum.github.io/ctrulib/console_8h.html#ac2f9e3b09fe2b65e02598ed556d9e10f) to select the `PrintConsole` for active message printing. Now, all of our output calls, be it `std::printf()` or `std::cout`, will be forwarded over to the `PrintConsole` and display the string messages we want.
 
 Moving on, this is our main application loop:
 
