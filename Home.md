@@ -15,7 +15,7 @@ devkitPro is used for obtaining a C/C++ compiler to compile written codes into a
 
 For this project, it is merely an educational homework assignment, written to understand software development and the process of overcoming technical limitations, by reaching certain milestones in a linear fashion. This project is not, will not, and should not be used for-profit and for commercial/business purposes.
 
-Special thanks to those who helped with the code, mostly with contributing to the Citro3D library, in alphabetical order:
+Special thanks to those who helped with the code, mostly helping me while I am contributing to the Citro3D library, in alphabetical order:
 
 Cruel`, fincs, Koopa, mtheall, profi200, smea, Starry2001, wedr, yellows8
 
