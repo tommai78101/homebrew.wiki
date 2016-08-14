@@ -323,10 +323,11 @@ We allocate the size of the vertex list, `vertexList` with [linearAlloc()](http:
 
 With both our vertex buffer objects set, and the `C3D_AttrInfo` object initialized, we then initialize and configure our `C3D_BufInfo` Buffer Info object. We first need to obtain the `C3D_BufInfo` object by using `C3D_GetBufInfo()`. Then we initialize it with `BufInfo_Init()`. And finally, we add the vertex buffer objects, the size of each vertex buffer object which is the size of a `Vertex` struct, the number of `C3D_AttrInfo` data it needs to load, and the ID values via `BufInfo_Add()`. The ID values need to be listed as a `u32` number in hexidecimal value, starting from the last loaded data to the first loaded data.
 
-For example, we have 3 data loaded by the `C3D_AttrInfo` object to our `C3D_BufInfo` object. It first starts with the **least significant digit** to the **most significant digit**, starting with 0 in 0x210, and loads the data according to the ID value, #0, the `C3D_AttrInfo` has. Then it increases the digit mask, which is now 1 in 0x210, and loads the data according to the new ID value, #1. And this goes on, until it reaches 2 in 0x210, for ID value #2. If you have 4 data needed to be loaded, you pass in the number of data for loading to `BufInfo_Add()`, and the value as 0x3210. 5 data? 0x43210. And so on.
+For example, we have 3 data loaded by the `C3D_AttrInfo` object to our `C3D_BufInfo` object. It first starts with the **least significant digit** to the **most significant digit**, starting with 0 in 0x210, and loads the data according to the ID value, #0, the `C3D_AttrInfo` has. Then it increases the digit mask, which is now 1 in 0x210, and loads the data according to the new ID value, #1. And this goes on, until it reaches 2 in 0x210, for ID value #2. 
+
+If you have 4 data needed to be loaded, you pass in the number of data for loading to `BufInfo_Add()`, and the value as 0x3210. 5 data? 0x43210. And so on.
 
 #### Step 12: 	
-
     	
     	// Configure the first fragment shading substage to blend the fragment primary color
     	// with the fragment secondary color.
@@ -335,6 +336,18 @@ For example, we have 3 data loaded by the `C3D_AttrInfo` object to our `C3D_BufI
     	C3D_TexEnvSrc(environment, C3D_Both, GPU_FRAGMENT_PRIMARY_COLOR, GPU_FRAGMENT_SECONDARY_COLOR, 0);
     	C3D_TexEnvOp(environment, C3D_Both, 0, 0, 0);
     	C3D_TexEnvFunc(environment, C3D_Both, GPU_ADD);
+
+Since there is no fragment shader support on the PICA200 graphics chipset, both the actual Nintendo 3DS family devices and the Citra emulator uses a different way of creating texture combiners in the fragment shading substage. The first thing we need to do is to initialize our environment with `C3D_GetTexEnv()`. 
+
+Next, we create the texture combiner source parameter from the 3 given sources, GPU_FRAGMENT_PRIMARY_COLOR, GPU_FRAGMENT_SECONDARY_COLOR, and GPU_PRIMARY_COLOR (value is 0), and set the same texture combiner to the environment's source RGB and Alpha channels with `C3D_Both`, using `C3D_TexEnvSrc()`.
+
+Then, we create the texture combiner operand parameter from the 3 operands, which we all set to GPU_TEVOP_RGB_SRC_COLOR (value is 0), and set the environment's operand RGB and Alpha channels with `C3D_Both`, using `C3D_TexEnvOp()`.
+
+Finally, we set the texture function to GPU_ADD for the environment's RGB and Alpha channels.
+
+More information can be found at [CTRU Library Documentation](http://smealum.github.io/ctrulib/enums_8h.html) and [Khronos Group OpenGL ES 1.1 specification](https://www.khronos.org/opengles/sdk/1.1/docs/man/glTexEnv.xml).
+
+#### Step 14:
     	
     	//Lighting setup
     	C3D_LightEnvInit(&this->lightEnvironment);
