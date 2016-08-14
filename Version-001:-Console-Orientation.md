@@ -284,7 +284,7 @@ Now, we can start handling the Console Orientation!
 
 You have noticed not once do we mention any `std::printf()` or `std::cout` anywhere. That's because I left it all until now to explain about how the `PrintConsole` printing works.
 
-If you didn't specify `std::printf("\n")` or `std::cout << std::endl`, and continuously print your string values without any whitespaces to the `PrintConsole`, it will output the message in the direction from the top left corner to the bottom right corner, going horizontally first, before moving to the next row. You cannot print messages going in the opposite way.
+If you didn't specify `std::printf("\n")` or `std::cout << std::endl`, and continuously print your string values without any whitespaces to the `PrintConsole`, it will output the message in the direction from the top left corner to the bottom right corner, going horizontally first, before moving to the next row, starting from the top, ending at the bottom. You cannot print messages going in the opposite way.
 
 So, do we do it? We "trick" the user by first specifying the text cursor positions, before printing the messages. You can see this "trick" in the `common.h`, where I used the following code:
 
@@ -312,7 +312,26 @@ But it will cause problems, which looks like this:
 
 You have to convert all of the text into std::string(), and then gracefully let the `std::stringstream` handle the encoding from `char` to `std::string`. I could be wrong here, but it's a nice precaution to take.
 
-With the required knowledge for printing text messages at any positions, we can now go back to the `Output` class and add this in:
+With the required knowledge for printing text messages at any positions, we can now go back to the `Output` class header and source files and add this in:
+
+`output.h` code:
+
+    class Output {
+    private:
+    	std::vector<std::string> messageLog;
+    	bool inReverse;
+    	
+    public:
+    	Output();
+    	~Output();
+    	void print(std::string message);
+    	void clear();
+    	void printAll();   //  <-------------------  THIS LINE HERE!
+    	void setReverseFlag(const bool value);
+    	bool getReverseFlag() const;
+    };
+
+`output.cpp` code:
 
     //Some codes...
     void Output::clear() {
@@ -321,7 +340,7 @@ With the required knowledge for printing text messages at any positions, we can 
     	}
     }
     
-    //<------------  ADD THIS IN BELOW ------------->
+    //<------------  ADD BELOW CODE ------------->
     void Output::printAll(){
     	//Max rows count = 29.
     	consoleClear();
@@ -336,10 +355,15 @@ With the required knowledge for printing text messages at any positions, we can 
     		}
     	}
     }
-    //<------------  ADD THIS IN ABOVE ------------->
+    //<------------  ADD ABOVE CODE ------------->
     
     void Output::setReverseFlag(const bool value){
     	this->inReverse = value;
     }
     //Some codes...
 
+With the additional `printAll()` code (hopefully pointed out as much as possible), we can print all of the string messages we have passed to `Output` to store in our `messageLog` to the screen. Since we will be printing them in reverse orientation, it's a good idea to call on [consoleClear()](http://smealum.github.io/ctrulib/console_8h.html#ac62c34a3fa2a6403c690dd80022b3e34) to clear the `PrintConsole` before printing whatever we want. With the static inline `text()` function placed in the `common.h`, we can print the messages from the beginning of the `messageLog` vector container to the end, or vice versa from the end to the beginning. Even though in the end the string messages will still print out in the direction from top to bottom, we "tricked" the user by printing the most recent text messages from the top to the bottom and subsequently print the next most recent and so on, rather than the least recent text messages and print the next least recent and so on.
+
+And there you have it! We have "flipped" the Console Orientation!
+
+Stay tuned for the next tutorial!
