@@ -130,16 +130,7 @@ Moving on, this is our main application loop:
     		}
     		else if ((downEvent & KEY_A) || (heldEvent & KEY_A)){
     			count++;
-    			std::stringstream s;
-    			s << "Hello world. Count: " << count;
-    			output.print(s.str());
-    		}
-    		else if (downEvent & KEY_B){;
-    			output.setReverseFlag(!output.getReverseFlag());
-    			std::stringstream s;
-    			s << "Reversing output direction to " << (output.getReverseFlag() == 1 ? "TRUE" : "FALSE") << ".";
-    			output.print(s.str());
-    			output.printAll();
+    			std::cout << "Hello world. Count: " << count << std::endl;
     		}
     		gspWaitForVBlank();
     	}
@@ -149,3 +140,13 @@ Moving on, this is our main application loop:
     }
 
 A basic application executes their processes through a feedback loop that polls and handles events passed in. You can see that we start by checking the [aptMainLoop()](http://smealum.github.io/ctrulib/apt_8h.html#a84808c36d9a8c389896ecf241c7f89cb) which helps us to process the current Applet service status. You can start to imagine there's a constant feedback loop going on, polling for events at every tick. For each loop iteration, we scan for any user inputs via [hidScanInput()](http://smealum.github.io/ctrulib/hid_8h.html#abbbf0e1f3a79a75e459e19f85a66bee6) to poll from the Human Interface Device input controls.
+
+After scanning, we can obtain input values via [hidKeysHeld()](http://smealum.github.io/ctrulib/hid_8h.html#a68e8fd75a99650db835f045676a47949) and [hidKeysDown()](http://smealum.github.io/ctrulib/hid_8h.html#aa2cababf764bf0b4297dc2e2fffe2a76). Note we use the type `u32` mainly due to the return value types being `u32`, which is an unsigned integer or `unsigned int` type. Masking these values by the bitwise masks, `KEY_A`, and `KEY_START` allows us to detect which button is pressed, and handle accordingly to those button presses. 
+
+By default, when a user presses the Start button, the application exits out. All we need to do is break out of the main feedback loop to quit.
+
+When a user presses the A button, we send out a text message that counts how many times we pressed the A button.
+
+![](https://github.com/tommai78101/homebrew/blob/master/wiki/001-02-hello_world.png)
+
+
