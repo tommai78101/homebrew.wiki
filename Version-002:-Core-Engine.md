@@ -96,8 +96,74 @@ Now, let's start programming the pseudo-code.
 
 We start off from Version 001 with a bare-boned Core engine. You may have something different, but I will be referring to the engine as the `Core`. 
 
+    class Core {
+    private:
+        Output* output;
 
+    public:
+        Core(Output* output);
+        ~Core();
+        void Update(u32 keyDown);
+    };
 
+To accomodate Steps 1 ~ 14, we need the `Core` engine to have an `Initialize()` function that is executed upon starting up. As you can imagine, `Initalize()` is quite long, and this is why I broken it up into `Initialize()` and `SceneInitialize()`. You do not have to do it as I do, but please take heed that I did this in my source codes as you're browsing the files around.
 
+Let's add `Initialize()` in the `engine.h`:
 
+    class Core {
+    private:
+        Output* output;
 
+    public:
+        Core(Output* output);
+        ~Core();
+        void Initialize();
+        void Update(u32 keyDown);
+    };
+
+And the following `Initialize()` function code in the `engine.cpp` will be explained in chunks, starting from here:
+
+#### Step 1:
+
+    void Core::Initialize(){
+        this->output->print("Initializing core.");
+
+It is optional for you to initialize the engine and print out a text message, showing that the engine is being initialized.
+
+        //Enable 3D
+        gfxSet3D(true);
+
+[gfxSet3D()](http://smealum.github.io/ctrulib/gfx_8h.html#a7b5743ba9ce490263b12d1575af7ebc1) is used here to enable the 3D stereoscopic effect. This is the 3D slider on your Nintendo 3DS device flipped on. This function is usually called after [gfxInitDefault()](http://smealum.github.io/ctrulib/gfx_8h.html#a236a005ae029247c8bfe4a4a649206fc) is called upon. I enabled this in my source code, is because I want to have 3D stereoscopic effect in my Citro3D application.
+
+#### Step 2:
+
+        //Initializing Citro3D graphics.
+        C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
+
+`C3D_Init()` is used to initialize the Citro3D graphics library, using the default command buffer size. It is in our best interest, for now, that we don't have to know what the default command buffer size is, and what other values we can use beyond this.
+
+#### Step 3:
+
+        //Initializing render targets.
+        this->leftTarget = C3D_RenderTargetCreate(240, 400, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
+        this->rightTarget = C3D_RenderTargetCreate(240, 400, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
+
+`C3D_RenderTargetCreate()` creates a rendering target using the width (240), height (400), what color format we're using (GPU_RB_RGBA8), and the depth and stencil buffers (GPU_RB_DEPTH24_STENCIL8). Note that the width and height are flipped, because according to CTRU Library, your typical X and Y axis 2D Cartesian coordinate system on the Nintendo 3DS device screen is rotated counterclockwise by 90 degrees. This is a hardware "quirk", and is not something that's determined by Citro3D. 
+
+Because I have enabled 3D stereoscopic effects, I need to render two rendering targets for the left eye and the right eye, which are the `leftTarget` and `rightTarget`, respectively. Now you know why having 3D stereoscopic effects is taxing on your game, because your Nintendo 3DS device is rendering the screen twice, when enabled.
+
+        //Clearing render targets;
+        C3D_RenderTargetSetClear(this->leftTarget, C3D_CLEAR_ALL, COMMON_CLEAR_COLOR, 0);
+        C3D_RenderTargetSetClear(this->rightTarget, C3D_CLEAR_ALL, COMMON_CLEAR_COLOR, 0);
+
+After creating both rendering targets (or one target, if you choose not to enable 3D stereoscopic effects), we have to clear the rendering targets fully (C3D_CLEAR_ALL) using a color that represents the targets being cleared of everything (COMMON_CLEAR_COLOR). This COMMON_CLEAR_COLOR is a custom defined value of hexidecimal RGBA value, 0x68B0D8FF, or Cornflower Blue, the default color used in XNA 2.0. You can replace the COMMON_CLEAR_COLOR with any hexidecimal RGBA value in the format, RRGGBBAA. We ignore the last parameter, which is the Depth Buffer Clear Color. This is set to 0, or Black, probably to remove any traces of depth buffer data remaining on the screen, as the rendering targets are updated.
+
+#### Step 4:
+
+        //Setting render outputs.
+        C3D_RenderTargetSetOutput(this->leftTarget, GFX_TOP, GFX_LEFT, COMMON_DISPLAY_TRANSFER_FLAGS);
+        C3D_RenderTargetSetOutput(this->rightTarget, GFX_TOP, GFX_RIGHT, COMMON_DISPLAY_TRANSFER_FLAGS);
+        
+        //Scene initialization
+        this->SceneInitialize();
+    }
