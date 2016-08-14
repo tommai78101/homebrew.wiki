@@ -218,21 +218,39 @@ We then bind the shader program. The homebrew application is now using the shade
     	
 With the shader program bound to our homebrew application, we can then go ahead and fetch the locations of the uniforms, `modelView` and `projection`. Uniforms are a global shader language variable declared with the "uniform" storage qualifier. These act as parameters that the user of a shader program can pass to that program. They are named as such because they do not change from one execution of a shader program to the next within a particular rendering call.
 
+These locations are later used in passing in data back into the uniforms when we are scene rendering game objects on the screen.
+
+#### Step 9:
+
     	//Initialize attributes, and then configure them for use with vertex shader.
     	C3D_AttrInfo* attributeInfo = C3D_GetAttrInfo();
     	AttrInfo_Init(attributeInfo);
     	AttrInfo_AddLoader(attributeInfo, 0, GPU_FLOAT, 3); //First float array = vertex position.
     	AttrInfo_AddLoader(attributeInfo, 1, GPU_FLOAT, 2); //Second float array = texture coordinates.
     	AttrInfo_AddLoader(attributeInfo, 2, GPU_FLOAT, 3); //Third float array = normals.
-    	
-    	//Create vertex buffer objects.
-    	this->vbo_data = linearAlloc(sizeof(vertexList));
-    	std::memcpy(this->vbo_data, vertexList, sizeof(vertexList));
+
+We initialize the `C3D_AttrInfo` Attribute Info object here, and then add loaders to the object to load data in. As you can see, we are loading up 3 things, a vertex position of size 3 floating numbers (X, Y, and Z), a texture coordinate of size 2 floating numbers (X, and Y), and the vertex normal of size 3 floating numbers (X, Y, and Z). They are defined in the `common.h` as the following:
+
+    typedef struct {
+    	float positions[3];
+    	float texcoords[2];
+    	float normals[3];
+    } Vertex;
+
+With starting from the top to bottom, they are ordered as ID #0, #1, and #2. The ID numbers are determined by the positions of the primitive data types in the `Vertex` struct. For example, `positions` is the first array data structure in the `Vertex` struct, therefore it will be read in first by the Attribute Info. And as such, we designate the ID number, #1, or `1` in the `AttrInfo_AddLoader()`. The ID values are crucial in the next step.
     	
     	//Initialize and configure buffers.
     	C3D_BufInfo* bufferInfo = C3D_GetBufInfo();
     	BufInfo_Init(bufferInfo);
     	BufInfo_Add(bufferInfo, this->vbo_data, sizeof(Vertex), 3, 0x210);
+
+
+
+    	//Create vertex buffer objects.
+    	this->vbo_data = linearAlloc(sizeof(vertexList));
+    	std::memcpy(this->vbo_data, vertexList, sizeof(vertexList));
+    	
+
     	
     	// Configure the first fragment shading substage to blend the fragment primary color
     	// with the fragment secondary color.
