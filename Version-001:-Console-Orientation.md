@@ -149,4 +149,5 @@ When a user presses the A button, we send out a text message that counts how man
 
 ![](https://github.com/tommai78101/homebrew/blob/master/wiki/001-02-hello_world.png)
 
+Finally, we need to call upon [gspWaitforVBlank()](http://smealum.github.io/ctrulib/gsp_8h.html#abf0a992835649b5fe90e95d8a58b8c45) in order to tell the Graphics Service Provider to wait, and to give the `PrintConsole` object the resources to refresh itself. In other words, we are pausing ourselves to share the execution thread to the `PrintConsole` object for it to do its things. Once all of this is done, we loop back to the top of our feedback loop and repeat everything mentioned.
 
