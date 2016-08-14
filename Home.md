@@ -30,7 +30,7 @@ To start reading the tutorial, click on the link in the sidebar on your right ha
 * Commit Link, which you can browse the particular commit's source code without worrying about new changes being added to the master branch.
 * Picture. Usually, it will be in PNG format, but sometimes, having it animated in GIF is preferred.
 * Instructions on how to compile the source code.
-* Written article explaining the codes. (WIP)
+* **Written article explaining the codes. (WIP)**
 
 This last part, marked with (WIP), meant there will be errors and unclear parts meant to explain more clearly about the code. Please do not hesitate and file an Issues report to this repository regarding about the Wiki articles, and/or the source codes. Known issues will be further explained in this section, as well as some personal thoughts respectively if it warrants it.
 
