@@ -64,9 +64,12 @@ I'm going to skip all the mumble jumbles of graphics programming in general. All
 * Citro3D is a Work-In-Progress 3D graphics library for the Nintendo 3DS family system, utilizing the CTRU library and devkitARM.
 * Citro3D is programmed similarly to OpenGL ES 2.0, with vertex and geometry shaders only.
 * Citro3D does not have fragment shaders, because the graphics chipset, PICA200, doesn't have them.
-* Citro3D goes hand-in-hand with the vertex and geometry shaders, Picasso, which is part of the devkitARM accessories to compile/build shaders for PICA200.
-* Picasso is a Graphics Library Shader Language (GLSL) for PICA200, which is the main graphics chipset for the Nintendo 3DS family system.
-* Citro3D currently does not have a Doxygen website for documenting the library application program inferfaces (APIs). I will not link them to you, until Citro3D has one officially.
+* Citro3D goes hand-in-hand with the vertex and geometry shaders, Picasso, which is part of the devkitARM accessories to compile/assemble shader bytecodes for PICA200.
+* Picasso is a shader assembler program, that assembles `LSL` for PICA200, which is the main graphics chipset for the Nintendo 3DS family system.
+
+P.S. LSL is given by fincs.
+
+![](https://github.com/tommai78101/homebrew/raw/master/wiki/002-01-lsl.png)
 
 Moving on, here's the pseudo-code for initializing the Citro3D graphics library:
 
