@@ -82,8 +82,8 @@ Moving on, here's the pseudo-code for initializing the Citro3D graphics library:
     7. Bind the shader program to the graphics card, so the process is now using the shader program.
     8. From the vertex shader, obtain the uniform variables' locations, which will be used for passing in data.
     9. Initialize Attribute Info.
-    10. Initialize Buffer Info.
-    11. Initialize vertex buffer object data.
+    10. Initialize vertex buffer object data.
+    11. Initialize Buffer Info.
     12. Initialize the fragment shading substage. (This is not the fragment shader.)
     13. Initialize lighting.
     14. Setup lighting.
@@ -94,7 +94,7 @@ Moving on, here's the pseudo-code for initializing the Citro3D graphics library:
     19. Repeat from Main Application Loop.
     20. When quitting, release all resources.
 
-See how it is easy to do? Steps 1 ~ 8 must be done in order. You can swap Steps 9 ~ 13 all around in any permutations you want, but it must exist after Step 8, and before Step 15. Step 14 is an extension to Step 13, so it must come after Step 13. Steps 15 ~ 20 must be done in order. Hope it's not confusing.
+See how it is easy to do? Steps 1 ~ 8 must be done in order. You can swap Steps 9, 12, and 13 all around in any permutations you want, but it must exist after Step 8, and before Step 15. Steps 10 and 11 must be done in order. Step 14 is an extension to Step 13, so it must come after Step 13. Steps 15 ~ 20 must be done in order. Hope it's not confusing.
 
 Now, let's start programming the pseudo-code.
 
@@ -237,19 +237,95 @@ We initialize the `C3D_AttrInfo` Attribute Info object here, and then add loader
     	float normals[3];
     } Vertex;
 
-With starting from the top to bottom, they are ordered as ID #0, #1, and #2. The ID numbers are determined by the positions of the primitive data types in the `Vertex` struct. For example, `positions` is the first array data structure in the `Vertex` struct, therefore it will be read in first by the Attribute Info. And as such, we designate the ID number, #1, or `1` in the `AttrInfo_AddLoader()`. The ID values are crucial in the next step.
+With starting from the top to bottom, they are ordered as ID #0, #1, and #2. The ID numbers are determined by the positions of the primitive data types in the `Vertex` struct. For example, `positions` is the first array data structure in the `Vertex` struct, therefore it will be read in first by the Attribute Info. And as such, we designate the ID number, #0, or `0` in the first `AttrInfo_AddLoader()`. And so on for the other `AttrInfo_AddLoader()` functions. The ID values are crucial in the Step 11.
+
+#### Step 10:
     	
+After adding the loaders to the `C3D_AttrInfo` object, we need to first create the vertex buffer objects. Before we do that, we need to define a list of `Vertex` structs. Here in the `common.h`, I used a list of `Vertex` structs, constructed to resemble a cube with the normals facing outwards, and the texture coordinates set to fit in the size of each side. This list is placed in the `common.h` as follows:
+
+    static const Vertex vertexList[] =
+    {
+    	// First face (PZ)
+    	// First triangle
+    	{ {-0.5f, -0.5f, +0.5f}, {0.0f, 0.0f}, {0.0f, 0.0f, +1.0f} },
+    	{ {+0.5f, -0.5f, +0.5f}, {1.0f, 0.0f}, {0.0f, 0.0f, +1.0f} },
+    	{ {+0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {0.0f, 0.0f, +1.0f} },
+    	// Second triangle
+    	{ {+0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {0.0f, 0.0f, +1.0f} },
+    	{ {-0.5f, +0.5f, +0.5f}, {0.0f, 1.0f}, {0.0f, 0.0f, +1.0f} },
+    	{ {-0.5f, -0.5f, +0.5f}, {0.0f, 0.0f}, {0.0f, 0.0f, +1.0f} },
+    
+    	// Second face (MZ)
+    	// First triangle
+    	{ {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {0.0f, 0.0f, -1.0f} },
+    	{ {-0.5f, +0.5f, -0.5f}, {1.0f, 0.0f}, {0.0f, 0.0f, -1.0f} },
+    	{ {+0.5f, +0.5f, -0.5f}, {1.0f, 1.0f}, {0.0f, 0.0f, -1.0f} },
+    	// Second triangle
+    	{ {+0.5f, +0.5f, -0.5f}, {1.0f, 1.0f}, {0.0f, 0.0f, -1.0f} },
+    	{ {+0.5f, -0.5f, -0.5f}, {0.0f, 1.0f}, {0.0f, 0.0f, -1.0f} },
+    	{ {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {0.0f, 0.0f, -1.0f} },
+    
+    	// Third face (PX)
+    	// First triangle
+    	{ {+0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {+1.0f, 0.0f, 0.0f} },
+    	{ {+0.5f, +0.5f, -0.5f}, {1.0f, 0.0f}, {+1.0f, 0.0f, 0.0f} },
+    	{ {+0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {+1.0f, 0.0f, 0.0f} },
+    	// Second triangle
+    	{ {+0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {+1.0f, 0.0f, 0.0f} },
+    	{ {+0.5f, -0.5f, +0.5f}, {0.0f, 1.0f}, {+1.0f, 0.0f, 0.0f} },
+    	{ {+0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {+1.0f, 0.0f, 0.0f} },
+    
+    	// Fourth face (MX)
+    	// First triangle
+    	{ {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f} },
+    	{ {-0.5f, -0.5f, +0.5f}, {1.0f, 0.0f}, {-1.0f, 0.0f, 0.0f} },
+    	{ {-0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {-1.0f, 0.0f, 0.0f} },
+    	// Second triangle
+    	{ {-0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {-1.0f, 0.0f, 0.0f} },
+    	{ {-0.5f, +0.5f, -0.5f}, {0.0f, 1.0f}, {-1.0f, 0.0f, 0.0f} },
+    	{ {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f} },
+    
+    	// Fifth face (PY)
+    	// First triangle
+    	{ {-0.5f, +0.5f, -0.5f}, {0.0f, 0.0f}, {0.0f, +1.0f, 0.0f} },
+    	{ {-0.5f, +0.5f, +0.5f}, {1.0f, 0.0f}, {0.0f, +1.0f, 0.0f} },
+    	{ {+0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {0.0f, +1.0f, 0.0f} },
+    	// Second triangle
+    	{ {+0.5f, +0.5f, +0.5f}, {1.0f, 1.0f}, {0.0f, +1.0f, 0.0f} },
+    	{ {+0.5f, +0.5f, -0.5f}, {0.0f, 1.0f}, {0.0f, +1.0f, 0.0f} },
+    	{ {-0.5f, +0.5f, -0.5f}, {0.0f, 0.0f}, {0.0f, +1.0f, 0.0f} },
+    
+    	// Sixth face (MY)
+    	// First triangle
+    	{ {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {0.0f, -1.0f, 0.0f} },
+    	{ {+0.5f, -0.5f, -0.5f}, {1.0f, 0.0f}, {0.0f, -1.0f, 0.0f} },
+    	{ {+0.5f, -0.5f, +0.5f}, {1.0f, 1.0f}, {0.0f, -1.0f, 0.0f} },
+    	// Second triangle
+    	{ {+0.5f, -0.5f, +0.5f}, {1.0f, 1.0f}, {0.0f, -1.0f, 0.0f} },
+    	{ {-0.5f, -0.5f, +0.5f}, {0.0f, 1.0f}, {0.0f, -1.0f, 0.0f} },
+    	{ {-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f}, {0.0f, -1.0f, 0.0f} },
+    };
+
+With the list of `Vertex` structs set, we can continue with creating the vertex buffer objects. 
+
+    	//Create vertex buffer objects.
+    	this->vbo_data = linearAlloc(sizeof(vertexList));
+    	std::memcpy(this->vbo_data, vertexList, sizeof(vertexList));
+
+We allocate the size of the vertex list, `vertexList` with [linearAlloc()](http://smealum.github.io/ctrulib/linear_8h.html#a73a6bd0b398a08f695e16e07267a7424). Then we copy all of the data from `vertexList` over to the allocated memory chunk with the size of `vertexList`. 
+
+#### Step 11:
+
     	//Initialize and configure buffers.
     	C3D_BufInfo* bufferInfo = C3D_GetBufInfo();
     	BufInfo_Init(bufferInfo);
     	BufInfo_Add(bufferInfo, this->vbo_data, sizeof(Vertex), 3, 0x210);
 
+With both our vertex buffer objects set, and the `C3D_AttrInfo` object initialized, we then initialize and configure our `C3D_BufInfo` Buffer Info object. We first need to obtain the `C3D_BufInfo` object by using `C3D_GetBufInfo()`. Then we initialize it with `BufInfo_Init()`. And finally, we add the vertex buffer objects, the size of each vertex buffer object which is the size of a `Vertex` struct, the number of `C3D_AttrInfo` data it needs to load, and the ID values via `BufInfo_Add()`. The ID values need to be listed as a `u32` number in hexidecimal value, starting from the last loaded data to the first loaded data.
 
+For example, we have 3 data loaded by the `C3D_AttrInfo` object to our `C3D_BufInfo` object. It first starts with the least significant bit mask, which is 0x1 or (1 << 1) and loads the data according to the ID value the `C3D_AttrInfo` has. Then it increases the bit mask, which is now 0x2 or (1 << 2), and loads the data according to the new ID value. And this goes on, until it reaches (1 << 3) where 3 is the number of `C3D_AttrInfo` data it needs to load, which is 3. If you have more than 3 data needed to be loaded, you pass in the number of data for loading to `BufInfo_Add()`.
 
-    	//Create vertex buffer objects.
-    	this->vbo_data = linearAlloc(sizeof(vertexList));
-    	std::memcpy(this->vbo_data, vertexList, sizeof(vertexList));
-    	
+#### Step 12: 	
 
     	
     	// Configure the first fragment shading substage to blend the fragment primary color
