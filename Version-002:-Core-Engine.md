@@ -67,7 +67,7 @@ I'm going to skip all the mumble jumbles of graphics programming in general. All
 * Citro3D goes hand-in-hand with the vertex and geometry shaders, Picasso, which is part of the devkitARM accessories to compile/assemble shader bytecodes for PICA200.
 * Picasso is a shader assembler program, that assembles `LSL` for PICA200, which is the main graphics chipset for the Nintendo 3DS family system.
 
-P.S. LSL is given by fincs.
+P.S. LSL is given by fincs. (Running gag.)
 
 ![](https://github.com/tommai78101/homebrew/raw/master/wiki/002-01-lsl.png)
 
