@@ -366,4 +366,12 @@ With the additional `printAll()` code (hopefully pointed out as much as possible
 
 And there you have it! We have "flipped" the Console Orientation!
 
+Forward Orientation:
+
+![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-04-forward.png)
+
+Reverse Orientation:
+
+![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-05-reverse.png)
+
 Stay tuned for the next tutorial!
