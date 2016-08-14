@@ -85,7 +85,15 @@ And here's the definitions for all functions we have in the Output class thus fa
 
 We first push the text message we pass in, as we call upon the function, into the vector container. Then, once the size of the vector container exceeds a certain amount of messages (here, the threshold is 29 units because of the constraints in space size.)
 
-Going forward, we now have a pretty basic Output class. We can then move on to creating our main code application to run and use our Output class. The following is the main application code, that ties in the essential features we need to use in order to run it on Citra emulator.
+Going forward, we now have a pretty basic Output class. We can then move on to creating our main code application to run and use our Output class. Our code will then tie in the essential features we need to use in order to run it on Citra emulator.
+
+First, let's set up the header files. I used a root header structure, where the source files are only associated with their header files. It's very similar to [this](http://stackoverflow.com/questions/27308772/single-header-file-with-all-the-necessary-include-statements), where in the root of all things, we have a common, broad header file that we can all refer from our smaller, specific header files.
+
+Crappy graph as follows, showing how my header files are structured:
+
+![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-01-header.png)
+
+Subsequent tutorial articles will refer to this type of header structure, since that's how my code is written in the first place. You can look up the source code from the Commit Link at the top of this wiki article, if you don't know how it is written. Moving on to the source code!
 
      #include "main.h"
 
@@ -95,4 +103,7 @@ Going forward, we now have a pretty basic Output class. We can then move on to c
      	return 0;
      }
 
-That's very essential, isn't it? We first need to initialize the graphics using the default configurations, which is provided by the CTR Utility library (known as libctru, or ctrulib). ^[[1](http://smealum.github.io/ctrulib/gfx_8h.html#a236a005ae029247c8bfe4a4a649206fc)] ^[[2](http://smealum.github.io/ctrulib/gfx_8h.html#aa446ccfdfdd4c575e648956ae96f2a3b)] After we have initialized the graphics, we then need to call on its counterpart, called to uninitialize the graphics, before exiting the application. 
+That's very essential, isn't it? We first need to initialize the graphics using the default configurations, which is provided by the CTR Utility library (known as libctru, or ctrulib). After we have initialized the frame buffers with [[gfxInitDefault()](http://smealum.github.io/ctrulib/gfx_8h.html#a236a005ae029247c8bfe4a4a649206fc)], we then need to call on its counterpart, [[gfxExit()](http://smealum.github.io/ctrulib/gfx_8h.html#aa446ccfdfdd4c575e648956ae96f2a3b)], called to uninitialize the graphics, before exiting the application. The links provided will link you to the sections in the CTRU library documentation explaining what it does. Remember to browse around there for other useful functions you may use in the future.
+
+After doing this, we need to obtain the actual Console object, [PrintConsole](http://smealum.github.io/ctrulib/structPrintConsole.html).
+
