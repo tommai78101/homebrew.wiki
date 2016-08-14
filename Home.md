@@ -32,6 +32,6 @@ To start reading the tutorial, click on the link in the sidebar on your right ha
 * Instructions on how to compile the source code.
 * **Written article explaining the codes. (WIP)**
 
-This last part, marked with (WIP), meant there will be errors and unclear parts meant to explain more clearly about the code. Please do not hesitate and file an Issues report to this repository regarding about the Wiki articles, and/or the source codes. Known issues will be further explained in this section, as well as some personal thoughts respectively if it warrants it.
+This last part, marked with (WIP), meant there will be errors (spelling, grammar, logic, etc.) and unclear parts meant to explain more clearly about the code. Please do not hesitate and file an Issues report to this repository regarding about the Wiki articles, and/or the source codes. Known issues will be further explained in this section, as well as some personal thoughts respectively if it warrants it.
 
 Please feel free to share this repository to anyone who is interested in learning Citro3D programming. Good luck, have fun!
