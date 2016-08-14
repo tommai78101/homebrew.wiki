@@ -45,17 +45,19 @@ Before we continue, let's talk about how the Console Output behaves.
 
 When we think about the Console, we should be not be thinking about some video game console, but rather about a Debug Log Output Console, which is used to print text onto the screen. It makes sense to have it keeps track of what text messages that are outputted to the screen. Let's start by creating a class object that is able to print text out, and keeps track of the output messages.
 
-`class Output {`
-`private:`
-	`std::vector<std::string> messageLog;`
-	`bool inReverse;`
-	
-`public:`
-	`Output();`
-	`~Output();`
-	`void print(std::string message);`
-	`void clear();`
-	`void printAll();`
-	`void setReverseFlag(const bool value);`
-	`bool getReverseFlag() const;`
-`};`
+    class Output {
+    private:
+    	std::vector<std::string> messageLog;
+    	bool inReverse;
+    	
+    public:
+    	Output();
+    	~Output();
+    	void print(std::string message);
+    	void clear();
+    	void printAll();
+    	void setReverseFlag(const bool value);
+    	bool getReverseFlag() const;
+    };
+
+asd
