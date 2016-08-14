@@ -48,16 +48,11 @@ When we think about the Console, we should be not be thinking about some video g
     class Output {
     private:
     	std::vector<std::string> messageLog;
-    	bool inReverse;
     	
     public:
     	Output();
     	~Output();
-    	void print(std::string message);
-    	void clear();
-    	void printAll();
-    	void setReverseFlag(const bool value);
-    	bool getReverseFlag() const;
     };
 
-asd
+We have a vector container, messageLog, that stores string values. The vector container is useful in that it can increase/decrease the list array size dynamically at run-time. We would no longer have to worry about fixed-size arrays and having to implementing the hassle of copying arrays.
+
