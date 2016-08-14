@@ -148,7 +148,7 @@ It is optional for you to initialize the engine and print out a text message, sh
         this->leftTarget = C3D_RenderTargetCreate(240, 400, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
         this->rightTarget = C3D_RenderTargetCreate(240, 400, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
 
-`C3D_RenderTargetCreate()` creates a rendering target using the width (240), height (400), what color format we're using (GPU_RB_RGBA8), and the depth and stencil buffers (GPU_RB_DEPTH24_STENCIL8). Note that the width and height are flipped, because according to CTRU Library, your typical X and Y axis 2D Cartesian coordinate system on the Nintendo 3DS device screen is rotated counterclockwise by 90 degrees. This is a hardware "quirk", and is not something that's determined by Citro3D. 
+`C3D_RenderTargetCreate()` creates a rendering target using the width (240), height (400), what color format we're using (GPU_RB_RGBA8), and the depth and stencil buffers (GPU_RB_DEPTH24_STENCIL8). Note that the width and height are flipped, because according to CTRU Library, your typical X and Y axis 2D Cartesian coordinate system on the Nintendo 3DS device screen is rotated counterclockwise by 90 degrees. This is a hardware "quirk", and is not something that's determined by Citro3D nor CTRU Library. In short, the screen is 240 pixels wide, and 400 pixels tall.
 
 Because I have enabled 3D stereoscopic effects, I need to render two rendering targets for the left eye and the right eye, which are the `leftTarget` and `rightTarget`, respectively. Now you know why having 3D stereoscopic effects is taxing on your game, because your Nintendo 3DS device is rendering the screen twice, when enabled.
 
