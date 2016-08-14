@@ -37,13 +37,13 @@ Reverse Orientation:
 
 ***
 
-## Flipping the Console Output Orientation!
+## Jumping the Wagon!
 
 In this very first lesson of the Citro3D programming tutorial, we want to use a nice little foundation for a small homebrew application. This foundation will mark my personal preferences, as well as the coding styles and direction that this project will be going for. This entire project will be using C++, with a mix of C in some cases.
 
 Before we continue, let's talk about how the Console Output behaves.
 
-When we think about the Console, we should be not be thinking about some video game console, but rather about a Debug Log Output Console, which is used to print text onto the screen. It makes sense to have it keeps track of what text messages that are outputted to the screen. Let's start by creating a class object that is able to print text out, and keeps track of the output messages.
+When we think about the Console, we should be not be thinking about some video game console, but rather about a Debug Log Output Console, which is used to print text onto the screen. It makes sense to have it keeps track of what text messages that are outputted to the screen. Let's start by creating a class object, the `Output` class in the `output.h`, that is able to print text out, and keeps track of the output messages.
 
     class Output {
     private:
@@ -150,4 +150,93 @@ When a user presses the A button, we send out a text message that counts how man
 ![](https://github.com/tommai78101/homebrew/blob/master/wiki/001-02-hello_world.png)
 
 Finally, we need to call upon [gspWaitforVBlank()](http://smealum.github.io/ctrulib/gsp_8h.html#abf0a992835649b5fe90e95d8a58b8c45) in order to tell the Graphics Service Provider to wait, and to give the `PrintConsole` object the resources to refresh itself. In other words, we are pausing ourselves to share the execution thread to the `PrintConsole` object for it to do its things. Once all of this is done, we loop back to the top of our feedback loop and repeat everything mentioned.
+
+## Flipping the Console Orientation!
+
+Now that we have a basic application running, it is time to move on to work on the Output class, and try to incorporate a bare-bone Core Engine, the game engine that will power our Citro3D application. We first need to declare and set up our Output class like this:
+
+    	//Some codes...
+    	consoleSelect(consoleInit(GFX_BOTTOM, &bottomScreen));
+    	
+    	Output output;
+    	int count = 0;
+    	
+    	while (aptMainLoop()){
+    	//Some codes...
+
+You can rearrange the code however you want, but the main point to pass on is we need an `Output` object to be declared just before our feedback loop. And what do we do with it? One idea, out of many other ideas, is to have a helper function, such as `print()` to help us print out text messages to the `PrintConsole` object. It doesn't mean the chosen idea is better than the rest, but rather it's just intuitive to call upon `print()`, short and simple. 
+
+Let's add some more:
+
+    	//Some codes...
+    	consoleSelect(consoleInit(GFX_BOTTOM, &bottomScreen));
+    	
+    	Output output;
+    	int count = 0;
+    	
+    	output.print("Press A to send dummy messages.");
+    	output.print("Press B to reverse output logs.");
+    	output.print("Press START to quit.");
+    	output.print(" ");
+    	
+    	while (aptMainLoop()){
+    	//Some codes...
+
+You can see how it's simple to get the point across. You give it a string value, and it prints it out.
+
+Continuing with this, if we can `print()`, then we can also `clear()` the screen output, right? And since we planned to have the output console reverse its orientation, it makes sense to have `setReverseFlag()` and `getReverseFlag()` to set a Boolean flag on and off, as well as to check if its on or off.
+
+Let's go ahead and add `print()`, `clear()`, `setReverseFlag()`, and `getReverseFlag()` to our Output class:
+
+    class Output {
+    private:
+    	std::vector<std::string> messageLog;
+    	bool inReverse;
+    	
+    public:
+    	Output();
+    	~Output();
+    	void print(std::string message);
+    	void clear();
+    	void setReverseFlag(const bool value);
+    	bool getReverseFlag() const;
+    };
+
+Let's add code to these new functions in a separate source file. We'll call it `output.cpp` because why not?
+
+    #include "output.h"
+    
+    Output::Output() : inReverse(false) {
+    	this->clear();
+    }
+    
+    Output::~Output() {
+    	this->clear();
+    }
+    
+    void Output::print(std::string message){
+    	this->messageLog.push_back(message);
+    	if (this->messageLog.size() > 29){
+    		this->messageLog.erase(this->messageLog.begin());
+    	}
+    	this->printAll();
+    }
+    
+    void Output::clear() {
+    	while (!this->messageLog.empty()){
+    		this->messageLog.erase(this->messageLog.begin());
+    	}
+    }
+    
+    void Output::setReverseFlag(const bool value){
+    	this->inReverse = value;
+    }
+    
+    bool Output::getReverseFlag() const {
+    	return this->inReverse;
+    }
+
+Both the constructor and destructor call upon `clear()` to clear out remaining string values stored in our `messageLog` vector container. When we call on `print()`, we push the string message to our `messageLog`, and then check if the size of the vector container is over 29. 29 is the maximum number of rows of string values that the bottom screen of the Citra emulator can display at any given time. This "magic" number is not defined anywhere in the CTRU library, so feel free to set a #define or `const` statement. `clear()` erases all traces of the string values stored in the `messageLog`. The setter and getter, `...ReverseFlag()` sets the class Boolean member, `inReverse`, and gets the value.
+
+Wait a minute. Why isn't there any `std::printf()` or `std::cout` function to be seen?
 
