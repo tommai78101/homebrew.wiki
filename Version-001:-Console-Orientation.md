@@ -282,5 +282,33 @@ Now, we can start handling the Console Orientation!
 
 ## Flipping the Console!
 
-You
+You have noticed not once do we mention any `std::printf()` or `std::cout` anywhere. That's because I left it all until now to explain about how the `PrintConsole` printing works.
+
+If you didn't specify `std::printf("\n")` or `std::cout << std::endl`, and continuously print your string values without any whitespaces to the `PrintConsole`, it will output the message in the direction from the top left corner to the bottom right corner, going horizontally first, before moving to the next row. You cannot print messages going in the opposite way.
+
+So, do we do it? We "trick" the user by first specifying the text cursor positions, before printing the messages. You can see this "trick" in the `common.h`, where I used the following code:
+
+    static inline std::string text(int row, int column, std::string message, int color = 37) {
+    	std::stringstream ss;
+    	ss << "\x1b[" << row << ";" << column << "H";
+    	ss << "\x1b[" << color << "m";
+    	ss << message;
+    	ss << "\x1b[" << 37 << "m";
+    	std::cout << ss.str() << std::endl;
+    	return ss.str();
+    }
+
+`PrintConsole` supports [CSI Codes](https://en.wikipedia.org/wiki/ANSI_escape_code#CSI_codes), which is helpful for setting where the text cursor is to be positioned, and set the desired text colors.
+
+I could have done this:
+
+    void DO_NOT_DO_THIS(){
+    	std::cout << "\x1b[" << 10 << ";" << 6 << "H" << "Hello world." << std::endl;
+    }
+
+But it will cause problems, such as this:
+
+![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-03-error.png)
+
+
 
