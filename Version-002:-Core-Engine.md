@@ -53,7 +53,7 @@ On a UNIX system, your SDL2 configuration shell script file, should be somewhere
 
 In this configuration file, we need to set a preference variable, `use_hw_renderer`, from `0` to `1`. This enables hardware acceleration, which is what the Citra emulator uses for modern graphics rendering. After setting this variable, from this point on, the non-Qt Citra build will be able to run the application using the hardware renderer. If you can't find it, please let me know of any issues.
 
-Why use the non-Qt Citra emulator build, over the Qt version? There is no significant difference over which build being the better build to launch your game. Both versions can launch your game just fine, but it would be helpful to set the non-Qt build to use the hardware renderer in the first place, before you continue development. I personally use the non-Qt build mainly for screenshots and and whatnots.
+Why use the non-Qt Citra emulator build, over the Qt version? There is no significant difference over which build being the better build to launch your game. Both versions can launch your game just fine, but it would be helpful to set the non-Qt build to use the hardware renderer in the first place, before you continue development. I personally use the non-Qt build mainly for screenshots and whatnots.
 
 Let's move on to the actual Citro3D programming.
 
