@@ -167,10 +167,6 @@ After creating both rendering targets (or one target, if you choose not to enabl
         //Setting render outputs.
         C3D_RenderTargetSetOutput(this->leftTarget, GFX_TOP, GFX_LEFT, COMMON_DISPLAY_TRANSFER_FLAGS);
         C3D_RenderTargetSetOutput(this->rightTarget, GFX_TOP, GFX_RIGHT, COMMON_DISPLAY_TRANSFER_FLAGS);
-        
-        //Scene initialization
-        this->SceneInitialize();
-    }
 
 `C3D_RenderTargetSetOutput()` is used to set the rendering targets to output to the screen. We set both the `leftTarget` and the `rightTarget` to the left and right stereoscopic eye screen with the COMMON_DISPLAY_TRANSFER_FLAGS set. If you're using one rendering target, by default, it should be set to output to the screen with the GFX_LEFT, or the left stereoscopic eye screen. The COMMON_DISPLAY_TRANSFER_FLAGS is as follows:
 
@@ -181,3 +177,82 @@ After creating both rendering targets (or one target, if you choose not to enabl
 * [GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGBA8)](http://smealum.github.io/ctrulib/gx_8h.html#ab80b0d3eac6026af376128823e1ef8b6) - Creates a transfer output format flag. We set the flag to use GX_TRANSFER_FMT_RGBA8.
 * [GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO)](http://smealum.github.io/ctrulib/gx_8h.html#aaa2327272dfcbc724f4c1d09aa60cd45) - Creates a transfer scaling flag. We set the flag to not use any anti-aliasing modes.
 
+        //Scene initialization
+        this->SceneInitialize();
+    }
+
+After all of the above, we move on to the scene initialization codes, Steps 5 ~ Steps 14. As mentioned before, you may choose to separate the codes up here, or continue inside the `Initialize()` function.
+
+#### Step 5:
+
+    void Core::SceneInitialize(){
+    	this->output->print("Initializing scene.");
+
+As with `Initialize()`, you may optionally choose to print out a text message showing the scene is being initialized.
+    	
+    	//Load vertex shader, then create a shader program to bind the vertex shader to.
+    	//The variables are automatically generated from PICA shader files when using "make" commands.
+    	this->vertexShader_dvlb = DVLB_ParseFile((u32*) vshader_shbin, vshader_shbin_size);
+
+We first need to create a DVLB shader object. (DVLB has no meaning other than its identifier, but I'm personally calling it D.M.P. VectorGraphics Language Bytecode.) This `DVLB_s` object is obtained by parsing the `vshader_shbin` with the given `vshader_shbin_size`. Both of these variables are only generated at compile-time, meaning you may not be able to see where exactly are the variables at. To avoid compilation errors, let's make sure we have `#include "vshader_shbin.h"` set in our `common.h`.
+
+#### Step 6:
+
+    	shaderProgramInit(&this->program);
+    	shaderProgramSetVsh(&this->program, &this->vertexShader_dvlb->DVLE[0]);
+
+After parsing the `DVLB_s` shader object, We can then create a shader program, with the handle `program`, and initialize the `program`. After that, we set the vertex shader with `shaderProgramSetVsh()` to have the `program` point towards the `DVLB_s` object's `DVLE` array. (Again, no meaning other than its identifier. I personally called it D.M.P. VectorGraphics Language Elements.) For now, this is the default method of setting up the shader program.
+
+#### Step 7:
+    	
+    	//Binding.
+    	C3D_BindProgram(&this->program);
+    	
+We then bind the shader program. The homebrew application is now using the shader program.
+
+#### Step 8:
+
+    	//Get location of uniforms used in the vertex shader.
+    	this->uLoc_projection = shaderInstanceGetUniformLocation(this->program.vertexShader, "projection");
+    	this->uLoc_modelView = shaderInstanceGetUniformLocation(this->program.vertexShader, "modelView");
+    	
+With the shader program bound to our homebrew application, we can then go ahead and fetch the locations of the uniforms, `modelView` and `projection`. Uniforms are a global shader language variable declared with the "uniform" storage qualifier. These act as parameters that the user of a shader program can pass to that program. They are named as such because they do not change from one execution of a shader program to the next within a particular rendering call.
+
+    	//Initialize attributes, and then configure them for use with vertex shader.
+    	C3D_AttrInfo* attributeInfo = C3D_GetAttrInfo();
+    	AttrInfo_Init(attributeInfo);
+    	AttrInfo_AddLoader(attributeInfo, 0, GPU_FLOAT, 3); //First float array = vertex position.
+    	AttrInfo_AddLoader(attributeInfo, 1, GPU_FLOAT, 2); //Second float array = texture coordinates.
+    	AttrInfo_AddLoader(attributeInfo, 2, GPU_FLOAT, 3); //Third float array = normals.
+    	
+    	//Create vertex buffer objects.
+    	this->vbo_data = linearAlloc(sizeof(vertexList));
+    	std::memcpy(this->vbo_data, vertexList, sizeof(vertexList));
+    	
+    	//Initialize and configure buffers.
+    	C3D_BufInfo* bufferInfo = C3D_GetBufInfo();
+    	BufInfo_Init(bufferInfo);
+    	BufInfo_Add(bufferInfo, this->vbo_data, sizeof(Vertex), 3, 0x210);
+    	
+    	// Configure the first fragment shading substage to blend the fragment primary color
+    	// with the fragment secondary color.
+    	// See https://www.opengl.org/sdk/docs/man2/xhtml/glTexEnv.xml for more insight
+    	C3D_TexEnv* environment = C3D_GetTexEnv(0);
+    	C3D_TexEnvSrc(environment, C3D_Both, GPU_FRAGMENT_PRIMARY_COLOR, GPU_FRAGMENT_SECONDARY_COLOR, 0);
+    	C3D_TexEnvOp(environment, C3D_Both, 0, 0, 0);
+    	C3D_TexEnvFunc(environment, C3D_Both, GPU_ADD);
+    	
+    	//Lighting setup
+    	C3D_LightEnvInit(&this->lightEnvironment);
+    	C3D_LightEnvBind(&this->lightEnvironment);
+    	C3D_LightEnvMaterial(&this->lightEnvironment, &material);
+    	
+    	LightLut_Phong(&this->lut_Phong, 30);
+    	C3D_LightEnvLut(&this->lightEnvironment, GPU_LUT_D0, GPU_LUTINPUT_LN, false, &this->lut_Phong);
+    	
+    	C3D_FVec lightVector = {{ 16.0, 0.5, 0.0, 0.0 }};
+    	
+    	C3D_LightInit(&this->light, &this->lightEnvironment);
+    	C3D_LightColor(&this->light, 1.0, 1.0, 1.0);
+    	C3D_LightPosition(&this->light, &lightVector);
+    }
