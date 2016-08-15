@@ -178,8 +178,9 @@ After creating both rendering targets (or one target, if you choose not to enabl
 * [GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO)](http://smealum.github.io/ctrulib/gx_8h.html#aaa2327272dfcbc724f4c1d09aa60cd45) - Creates a transfer scaling flag. We set the flag to not use any anti-aliasing modes.
 
         //Scene initialization
-        this->SceneInitialize();
-     }
+        this->SceneInitialize();  
+    }
+    //End of Initialize()
 
 After all of the above, we move on to the scene initialization codes, Steps 5 ~ Steps 14. As mentioned before, you may choose to separate the codes up here, or continue inside the `Initialize()` function.
 
