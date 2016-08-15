@@ -57,7 +57,7 @@ Why use the non-Qt Citra emulator build, over the Qt version? There is no signif
 
 Let's move on to the actual Citro3D programming.
 
-## Essential Citro3D Programming
+## Essential Citro3D Programming (Part 1)
 
 I'm going to skip all the mumble jumbles of graphics programming in general. All you ever need to know about Citro3D are the following:
 
@@ -71,7 +71,7 @@ P.S. LSL is given by fincs. (Running gag.)
 
 ![](https://github.com/tommai78101/homebrew/raw/master/wiki/002-01-lsl.png)
 
-Moving on, here's the pseudo-code for initializing the Citro3D graphics library:
+Moving on, here's the pseudo-code for initializing the Citro3D graphics library. Part 1 is Steps 1 ~ 14, Part 2 is Steps 15 ~ 20:
 
     1. Initialize 3D.
     2. Initialize Citro3D
@@ -388,4 +388,12 @@ We use the [Phong reflection model](https://en.wikipedia.org/wiki/Phong_reflecti
     	C3D_LightPosition(&this->light, &lightVector);
     }
 
-We set the source light direction in world space with the given vector. For vectors, always remember the last value, the W component
+We set the source light position in world space with the given vector. For vectors, always remember if the last value, the W component, is `0.0f`, it is a direction/orientation vector. If it is `1.0f`, it is a position vector. However, we are only concerned with the X, Y, and Z components.
+
+We use the lighting environment shading model to initialize the light in the scene via `C3D_LightInit()`, and set the lighting color to bright white (normalized RGB values set 1.0f) via `C3D_LightColor()`, and placed the lighting position at `lightVector` position in world space via `C3D_LightPosition()`.
+
+
+Whew! That's a lot to digest for initializing Citro3D, but these 14 Steps so far is very important for setting your scenes up with the right properties.
+
+## Essential Citro3D Programming (Part 2)
+
