@@ -1,6 +1,6 @@
 ## Brief Introduction
 
-This wiki is a Citro3D programming tutorial, and also contains milestones this project has reached thus far. Please browse the sidebar on your right to view the source codes. The source codes have been commented with descriptions to guide you through. 
+This wiki is a Citro3D programming tutorial, and also contains milestones this project has reached thus far. Please browse the sidebar on your right to view the source codes. The source codes, written mainly in C++ with a bit of C, have been commented with descriptions to guide you through. 
 
 Main targeted audience is the readers who are at intermediate levels of proficiency in C/C++ programming.
 
