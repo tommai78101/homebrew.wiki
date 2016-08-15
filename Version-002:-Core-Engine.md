@@ -177,9 +177,9 @@ After creating both rendering targets (or one target, if you choose not to enabl
 * [GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGBA8)](http://smealum.github.io/ctrulib/gx_8h.html#ab80b0d3eac6026af376128823e1ef8b6) - Creates a transfer output format flag. We set the flag to use GX_TRANSFER_FMT_RGBA8.
 * [GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO)](http://smealum.github.io/ctrulib/gx_8h.html#aaa2327272dfcbc724f4c1d09aa60cd45) - Creates a transfer scaling flag. We set the flag to not use any anti-aliasing modes.
 
-`        //Scene initialization
-        this->SceneInitialize();  
-    }` 
+	//Scene initialization
+	this->SceneInitialize();  
+	}
 
 After all of the above, we move on to the scene initialization codes, Steps 5 ~ Steps 14. As mentioned before, you may choose to separate the codes up here, or continue inside the `Initialize()` function.
 
