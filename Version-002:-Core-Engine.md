@@ -110,7 +110,7 @@ We start off from Version 001 with a bare-boned Core engine. You may have someth
         void Update(u32 keyDown);
     };
 
-To accomodate Steps 1 ~ 14, we need the `Core` engine to have an `Initialize()` function that is executed upon starting up. As you can imagine, `Initalize()` is quite long, and this is why I broken it up into `Initialize()` and `SceneInitialize()`. You do not have to do it as I do, but please take heed that I did this in my source codes as you're browsing the files around.
+To accomodate Steps 1 ~ 14, we need the `Core` engine to have an `Initialize()` function that is executed upon starting up. As you can imagine, `Initalize()` is quite long, and this is why I broken it up into `Initialize()` and `SceneInitialize()`. You do not have to do it as I do, but please take heed that I did this in my source codes as you're browsing the files around. For this tutorial, I will assume you did not break up `Initialize()`.
 
 Let's add `Initialize()` in the `engine.h`:
 
