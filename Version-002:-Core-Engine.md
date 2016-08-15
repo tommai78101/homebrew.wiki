@@ -347,19 +347,45 @@ Finally, we set the texture function to GPU_ADD for the environment's RGB and Al
 
 More information can be found at [CTRU Library Documentation](http://smealum.github.io/ctrulib/enums_8h.html) and [Khronos Group OpenGL ES 1.1 specification](https://www.khronos.org/opengles/sdk/1.1/docs/man/glTexEnv.xml).
 
-#### Step 14:
+#### Step 13:
     	
+Before we continue, we need to create a lighting properties for our Cube object. This lighting properties is applied to the entire lighting environment, so the lighting will reflect light based on the lighting properties when reflected from our Cube game object.
+
+The lighting properties, also known as the Material or `C3D_Material` object, is placed in the `common.h` as follows:
+
+    static const C3D_Material material =
+    {
+    	{ 0.2f, 0.2f, 0.2f }, //ambient
+    	{ 0.4f, 0.4f, 0.4f }, //diffuse
+    	{ 0.8f, 0.8f, 0.8f }, //specular0
+    	{ 0.0f, 0.0f, 0.0f }, //specular1
+    	{ 0.0f, 0.0f, 0.0f }, //emission
+    };
+
+For more information about what the values stand for, see [here](http://pyopengl.sourceforge.net/context/tutorials/shader_5.html).
+
+With the `C3D_Material` set, we can then work with the lighting environment, or the general lighting in our scene.
+
     	//Lighting setup
     	C3D_LightEnvInit(&this->lightEnvironment);
     	C3D_LightEnvBind(&this->lightEnvironment);
     	C3D_LightEnvMaterial(&this->lightEnvironment, &material);
+
+We initialize the lighting by creating a lighting environment using `C3D_LightEnvInit()`, and binding the lighting environment to our homebrew application using `C3D_LightEnvBind()`. Then, we pass in our `C3D_Material` object to our lighting environment via `C3D_LightEnvMaterial()`.
+
+This means the shader program will be able to calculate the lighting based on the given `C3D_Material` properties.
     	
     	LightLut_Phong(&this->lut_Phong, 30);
     	C3D_LightEnvLut(&this->lightEnvironment, GPU_LUT_D0, GPU_LUTINPUT_LN, false, &this->lut_Phong);
+
+We use the [Phong reflection model](https://en.wikipedia.org/wiki/Phong_reflection_model) with the shininess level set to 30, and apply the Phong lighting illumination to the lighting environment, with D0 look-up texture (GPU_LUT_D0) and using Look-up Texture Input, GPU_LUTINPUT_LN, (LightVector * Normal) with signed results (false).
+
+#### Step 14:
     	
     	C3D_FVec lightVector = {{ 16.0, 0.5, 0.0, 0.0 }};
-    	
     	C3D_LightInit(&this->light, &this->lightEnvironment);
     	C3D_LightColor(&this->light, 1.0, 1.0, 1.0);
     	C3D_LightPosition(&this->light, &lightVector);
     }
+
+We set the source light direction in world space with the given vector. For vectors, always remember the last value, the W component
