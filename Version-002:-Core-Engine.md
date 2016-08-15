@@ -179,7 +179,7 @@ After creating both rendering targets (or one target, if you choose not to enabl
 
         //Scene initialization
         this->SceneInitialize();
-    }
+     }
 
 After all of the above, we move on to the scene initialization codes, Steps 5 ~ Steps 14. As mentioned before, you may choose to separate the codes up here, or continue inside the `Initialize()` function.
 
