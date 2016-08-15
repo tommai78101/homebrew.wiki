@@ -92,6 +92,7 @@ First, let's set up the header files. I used a root header structure, where the 
 Crappy graph as follows, showing how my header files are structured:
 
 ![](https://github.com/tommai78101/homebrew/raw/master/wiki/001-01-header.png)
+
 Subsequent tutorial articles will refer to this type of header structure, since that's how my code is written in the first place. You can look up the source code from the Commit Link at the top of this wiki article, if you don't know how it is written. Moving on to the source code!
 
      int main() {
