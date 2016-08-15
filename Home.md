@@ -1,6 +1,6 @@
 ## Brief Introduction
 
-This wiki is a Citro3D programming tutorial, and also contains milestones this project has reached thus far. Please browse the sidebar on your right to view the source codes. The source codes, mainly written in C++ with a bit of C, have been commented with descriptions to guide you through. 
+This wiki is a Citro3D programming tutorial, and also contains milestones this project has reached thus far. Please browse the sidebar on your right to view the source codes. The source codes, mainly written in C++ with a bit of C, have been commented with descriptions to guide you through. I use Eclipse CDT C/C++ and Visual Studio 2015 for development and testing, mainly because I wanted a feature-complete C/C++ auto-completion.
 
 Main targeted audience is for readers who are at intermediate levels of proficiency in C/C++ programming. Beginners are also welcomed to read. I welcome advanced readers to give feedback, so I can improve the code and the tutorials.
 
@@ -15,7 +15,7 @@ This project uses the following projects for homebrew development:
 
 devkitPro is used for obtaining a C/C++ compiler to compile written codes into a binary file. The binary file requires ctrulib in order for Citra3DS emulator to read and understand the binary file's contents and data. citro3d is a library wrapper for communicating with PICA200 graphics card, and is emulated by Citra3DS.
 
-For this project, it is merely an educational homework assignment, written to understand software development and the process of overcoming technical limitations, by reaching certain milestones in a linear fashion. This project is not, will not, and should not be used for-profit and for commercial/business purposes.
+For this project, I dedicate my spare time to work on an educational assignment, written to understand software development and the process of overcoming technical limitations, by reaching certain milestones in a linear fashion. This project is not, will not, and should not be used for-profit and for commercial/business purposes.
 
 Special thanks to those who helped with the code, mostly helping me while I am contributing to the Citro3D library, in alphabetical order:
 
