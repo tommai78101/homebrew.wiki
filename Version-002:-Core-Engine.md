@@ -532,11 +532,13 @@ With the main loop set in stone, we move on to work on the `Core` engine renderi
 
 If we are to display objects to our screen, we need to initiate rendering to our render targets. We have two render targets, for the left eye and the right eye, that are available when we initialize them. I'm assuming you have two render targets, and the following section shows how to handle 3D stereoscopic effects by using the two render targets. If you are using only one render target, you may wish to skip ahead.
 
-The first thing we need to do is to fetch the intensity of the 3D stereoscopic effect, which is determined by how far up the 3D Slider is on your Nintendo 3DS handheld. I do not believed the Citra emulator is able to display 3D stereoscopic effects, but if it is emulated at some point, this passage will be modified to reflect upon the change.
+The first thing we need to do is to fetch the intensity of the 3D stereoscopic effect, which is determined by how far up the 3D Slider is on your Nintendo 3DS handheld. This value can be obtained via `osGet3DSliderState()`, from `3ds.h`. I do not believed the Citra emulator is able to display 3D stereoscopic effects, but if it is emulated at some point, this passage will be modified to reflect upon the change.
 
-Once we obtain the intensity value of the 3D stereoscopic effect, we need to divide it by the maximum intensity, `3.0f`. This value is determined in your System Settings, when playing around with the 3D Stereoscopic Effect Configuration Screen. The new value we obtained is called the Inter-Ocular Distance, or "iod" for short in some other homebrew application codes. We need to pass this value in as an argument for our scene rendering function.
+Once we obtain the intensity value of the 3D stereoscopic effect, we need to divide it by the maximum intensity, `3.0f`. Reason for dividing by `3.0f` is "to reduce the effects down to a third."
 
-The code to do this is as follows:
+![](https://github.com/tommai78101/homebrew/raw/master/wiki/002-02-iod.png)
+
+The code for 3D stereoscopic effects is done as follows:
 
     void Core::Render() {
     	float slider = osGet3DSliderState();
