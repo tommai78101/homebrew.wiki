@@ -37,6 +37,91 @@ Since the Makefile is a bit customized, here is a table for specific `make` comm
 
 ***
 
+
+## Notes (by fincs)
+
+    lutInputD0 -> d1
+    lutInputD1 -> d3
+    lutInputSP -> d0
+    lutInputFR -> L*N
+    lutInputRB -> d2
+    lutInputRG -> d2
+    lutInputRR -> d2
+    
+    Variables:
+      - L = Light direction vector = if positional: normalize(light_position - vertex_position); directional: -light_position
+      - N = Normal vector
+      - V = View vector
+      - T = Tangent vector
+      - H = Half vector: (L + V) / 2; or rather normalize(L + V)
+      - P = Spotlight direction vector
+      - φ = "The angle between the projection of H onto the tangent plane and the tangent vector T"
+    
+    Per-light:
+      - lut_SP (Spotlight, S() function)
+      - lut_DA (Distance Attenuation)
+      - geomFactor0, geomFactor1 (Geometry Factor 0/1 -- either 1 or (L*N) / ( |L+V|^2 ) can be selected)
+      - twoSideDiffuse: Whether lighting is clamped for dot product < 0
+      - spotEnabled: Whether spotlight is enabled (obviously)
+      - distanceAttenuationEnabled: Whether distance attenulation is enabled (obviously)
+      - shadowed: Whether a shadow map is being used
+    Global:
+      - lut_D0
+      - lut_D1
+      - lut_FR (Fresnel, used for alpha?)
+      - lut_RB
+      - lut_RG
+      - lut_RR
+      - lut_input_XX where XX = D0,D1,SP,FR,RB,RG,RA : can select the following values:
+        - N·H
+        - V·H
+        - N·V
+        - L·N
+        - -L·P (aka "Spotlight" or SP)
+        - cos φ (aka CP)
+    
+    GPU_FRAGMENT_PRIMARY_COLOR:
+    For λ = R,G,B:
+      - clr = material_emission + material_ambient*scene_ambient
+      - for i = 0 to 7
+        - tclr = 1
+        - if !light_enabled[i]
+          - continue
+        - lambertian = light_vector * normal_vector
+        - if lambertian < 0 && !twoSideDiffuse[i]
+          - continue
+        - if distanceAttenuationEnabled[i]
+          - tclr *= lut_DA[i](distance)
+        - if shadowed[i]
+          - tclr *= shadow_map_attenuation
+        - if spotEnabled[i]
+          - tclr *= lut_SP[i](lut_input_SP)
+        - tclr *= material_ambient*light_ambient[i] + material_diffuse*light_diffuse[i]*lambertian
+        - clr += tclr
+    For λ = A:
+      - clr = lut_FR(lut_input_FR) ??
+    
+    GPU_FRAGMENT_SECONDARY_COLOR:
+    For λ = R,G,B:
+      - clr = 0
+      - for i = 0 to 7
+        - tclr = 1
+        - if !light_enabled[i]
+          - continue
+        - if (light_vector * normal_vector) < 0 && !twoSideDiffuse[i]
+          - continue
+        - if distanceAttenuationEnabled[i]
+          - tclr *= lut_DA[i](distance)
+        - if shadowed[i]
+          - tclr *= shadow_map_attenuation
+        - if spotEnabled[i]
+          - tclr *= lut_SP[i](lut_input_SP)
+        - tclr *= material_specular0[λ]*light_specular0[i][λ]*lut_D0(lut_input_D0)*geomFactor0
+                + material_specular1[λ]*light_specular1[i][λ]*lut_D1(lut_input_D1)*lut_Rλ(lut_input_Rλ)*geomFactor1
+        - clr += tclr
+    For λ = A:
+      - clr = lut_FR(lut_input_FR) ??
+
 ## Initial Configurations (Optional)
 
 Before we continue with Citro3D programming, we first need to set up the Citra emulator. When you are building your own Citra emulator after cloning from the Citra Github repository and compiling the source codes, you will eventually get two versions of Citra, the Qt and the non-Qt versions, also known as the SDL2 build. I will refer to it as non-Qt, simply because it contains a slight difference in configuration setup than the Qt version. The main differences in both of these versions is the additional graphical user interface that comes with the Qt version and the default settings have hardware renderer enabled, and it is this version that has some particular configurations that we also want for our non-Qt version. We will be changing one setting to the non-Qt version in order to have the same functionalities as with its Qt counterpart.
@@ -398,6 +483,8 @@ Whew! That's a lot to digest for initializing Citro3D, but these 14 Steps so far
 
 ## Essential Citro3D Programming (Part 2)
 
+#### Step 15 and 20:
+
 With all of the Citro3D initialization process out of the way, it's time for us to move on to the `main()` code. In Steps 15 ~ 20, it is all about updating the engine and rendering objects to the screen. We update the homebrew application's logic and rules, and we draw the things we want to present to the user on the screen after the update has happened.
 
 In our feedback loop, or known as the "main loop", we are polling for user inputs, then updating the new inputs, and finally rendering things to the screen. That's 3 things in total that we are doing in the main loop per loop iteration. In pseudo-code, the main loop looks like this:
@@ -437,4 +524,37 @@ Handling inputs need to be at the top of the loop, in order to pass in the updat
 
 Whenever the user presses down on the A button, we process the input, and handle it by printing out "Hello world.", followed by the total number of A presses. If the user presses the B button, we handle it setting the reverse flag with the opposite output. If no other input events are polled, we then continue on to updating the `Core` engine, and then rendering the new information we have gathered.
 
-Note in here, I did not directly print out the values, and resorted to using `std::stringstream` to keeo the artifel. Else, it will crash the Citra emulator.
+Note in here, I did not directly print out the values, and resorted to using `std::stringstream` to control where the text cursor is going to go. This is to avoid the text output issue that plagued in the CTRU Library before it is fixed, mentioned in the previous tutorial. You don't need to do what I did for later versions.
+
+With the main loop set in stone, we move on to work on the `Core` engine rendering. We do not focus on `Core` engine updates at this time.
+
+#### Step 16:
+
+If we are to display objects to our screen, we need to initiate rendering to our render targets. We have two render targets, for the left eye and the right eye, that are available when we initialize them. I'm assuming you have two render targets, and the following section shows how to handle 3D stereoscopic effects by using the two render targets. If you are using only one render target, you may wish to skip ahead.
+
+The first thing we need to do is to fetch the intensity of the 3D stereoscopic effect, which is determined by how far up the 3D Slider is on your Nintendo 3DS handheld. I do not believed the Citra emulator is able to display 3D stereoscopic effects, but if it is emulated at some point, this passage will be modified to reflect upon the change.
+
+Once we obtain the intensity value of the 3D stereoscopic effect, we need to divide it by the maximum intensity, `3.0f`. This value is determined in your System Settings, when playing around with the 3D Stereoscopic Effect Configuration Screen. The new value we obtained is called the Inter-Ocular Distance, or "iod" for short in some other homebrew application codes. We need to pass this value in as an argument for our scene rendering function.
+
+The code to do this is as follows:
+
+    void Core::Render() {
+    	float slider = osGet3DSliderState();
+    	
+    	//Inter Ocular Distance
+    	float iod = slider / 3.0f;
+    	
+    	//Rendering scene
+    	C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+    	{
+    		C3D_FrameDrawOn(this->leftTarget);
+    		this->SceneRender(-iod);
+    		if (iod > 0.0f){
+    			C3D_FrameDrawOn(this->rightTarget);
+    			this->SceneRender(iod);
+    		}
+    	}
+    	C3D_FrameEnd(0);
+    }
+
+`C3D_FrameBegin()` is where we start our draw calls in, using the mode `C3D_FRAME_SYNCDRAW`, which tells Citro3D not to render the frame until the previous frame has finished rendering. 
