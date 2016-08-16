@@ -398,3 +398,43 @@ Whew! That's a lot to digest for initializing Citro3D, but these 14 Steps so far
 
 ## Essential Citro3D Programming (Part 2)
 
+With all of the Citro3D initialization process out of the way, it's time for us to move on to the `main()` code. In Steps 15 ~ 20, it is all about updating the engine and rendering objects to the screen. We update the homebrew application's logic and rules, and we draw the things we want to present to the user on the screen after the update has happened.
+
+In our feedback loop, or known as the "main loop", we are polling for user inputs, then updating the new inputs, and finally rendering things to the screen. That's 3 things in total that we are doing in the main loop per loop iteration. In pseudo-code, the main loop looks like this:
+
+    while (aptMainLoop()){
+    	HandleInput
+    	Update
+    	Render
+    }
+
+Handling inputs need to be at the top of the loop, in order to pass in the updated values down for Updating so the Rendering can then draw the current state that was "just" updated before. Here's the actual code of the `while` pseudo-code, taken from the `main.cpp`:
+
+    	while (aptMainLoop()){
+    		hidScanInput();
+    		u32 downEvent = hidKeysDown();
+    		u32 heldEvent = hidKeysHeld();
+    		if ((downEvent & KEY_START) || (heldEvent & KEY_START)){
+    			break;
+    		}
+    		else if ((downEvent & KEY_A) || (heldEvent & KEY_A)){
+    			count++;
+    			std::stringstream s;
+    			s << "Hello world. Count: " << count;
+    			output.print(s.str());
+    		}
+    		else if (downEvent & KEY_B){;
+    			output.setReverseFlag(!output.getReverseFlag());
+    			std::stringstream s;
+    			s << "Reversing output direction to " << (output.getReverseFlag() == 1 ? "TRUE" : "FALSE") << ".";
+    			output.print(s.str());
+    			output.printAll();
+    		}
+    		
+    		core.Update(downEvent);
+    		core.Render();
+    	}
+
+Whenever the user presses down on the A button, we process the input, and handle it by printing out "Hello world.", followed by the total number of A presses. If the user presses the B button, we handle it setting the reverse flag with the opposite output. If no other input events are polled, we then continue on to updating the `Core` engine, and then rendering the new information we have gathered.
+
+Note in here, I did not directly print out the values, and resorted to using `std::stringstream` to keeo the artifel. Else, it will crash the Citra emulator.
