@@ -99,7 +99,7 @@ Since the Makefile is a bit customized, here is a table for specific `make` comm
         - tclr *= material_ambient*light_ambient[i] + material_diffuse*light_diffuse[i]*lambertian
         - clr += tclr
     For λ = A:
-      - clr = lut_FR(lut_input_FR) ??
+      - clr = lut_FR(lut_input_FR) ?? <- Not sure.
     
     GPU_FRAGMENT_SECONDARY_COLOR:
     For λ = R,G,B:
@@ -120,7 +120,7 @@ Since the Makefile is a bit customized, here is a table for specific `make` comm
                 + material_specular1[λ]*light_specular1[i][λ]*lut_D1(lut_input_D1)*lut_Rλ(lut_input_Rλ)*geomFactor1
         - clr += tclr
     For λ = A:
-      - clr = lut_FR(lut_input_FR) ??
+      - clr = lut_FR(lut_input_FR) ?? <- Not sure.
 
 ## Initial Configurations (Optional)
 
