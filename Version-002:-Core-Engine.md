@@ -146,7 +146,7 @@ Let's move on to the actual Citro3D programming.
 
 I'm going to skip all the mumble jumbles of graphics programming in general. All you ever need to know about Citro3D are the following:
 
-* Citro3D is a Work-In-Progress 3D graphics library for the Nintendo 3DS family system, utilizing the CTRU library and devkitARM.
+* Citro3D is a Work-In-Progress 3D graphics library for the Nintendo 3DS family system, utilizing the CTRU library and devkitARM, and therefore, there are no documentations or Doxygen available yet.
 * Citro3D is programmed similarly to OpenGL ES 2.0, with vertex and geometry shaders only.
 * Citro3D does not have fragment shaders, because the graphics chipset, PICA200, doesn't have them.
 * Citro3D goes hand-in-hand with the vertex and geometry shaders, Picasso, which is part of the devkitARM accessories to compile/assemble shader bytecodes for PICA200.
