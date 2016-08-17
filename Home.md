@@ -21,7 +21,16 @@ For this project, I dedicate my spare time to work on an educational assignment,
 
 Special thanks to those who helped with the code, mostly helping me while I am contributing to the Citro3D library, in alphabetical order:
 
-Cruel`, fincs (Citro3D), Koopa (tester), mtheall (Citro3D contributor), profi200 (ctrulib), smea (ctrulib), Starry2001 (...gg), wedr (Citro3D contributor), yellows8, WinterMute (devkitARM)
+* Cruel`
+* fincs (Citro3D)
+* Koopa (tester) 
+* mtheall (Citro3D contributor)
+* profi200 (ctrulib)
+* smea (ctrulib)
+* Starry2001 (...gg)
+* wedr (Citro3D contributor)
+* yellows8
+* WinterMute (devkitARM)
 
 ## Instructions
 
