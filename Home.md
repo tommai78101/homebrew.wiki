@@ -15,7 +15,7 @@ This project uses the following projects for homebrew development:
 * [citro3d](https://github.com/fincs/citro3d)   
 * [Citra3DS emulator](https://github.com/citra-emu/citra)  
 
-devkitPro is a group of contributors that releases C/C++ compilers to compile written codes into binary files for video game devices (handhelds and consoles). The package we want is the devkitARM, which can compile our codes into a binary file that Citra can run. The binary file requires ctrulib in order for Citra3DS emulator to read and understand the binary file's contents and data. citro3d is a library wrapper for communicating with PICA200 graphics card, and is emulated by Citra3DS.
+devkitPro is an organization of contributors that releases C/C++ compilers to compile written codes into binary files for video game devices (handhelds and consoles). The package we want is the devkitARM, which can compile our codes into a binary file that Citra can run. The binary file requires ctrulib in order for Citra3DS emulator to read and understand the binary file's contents and data. citro3d is a library wrapper for communicating with PICA200 graphics card, and is emulated by Citra3DS.
 
 For this project, I dedicate my spare time to work on an educational assignment, written to understand software development and the process of overcoming technical limitations, by reaching certain milestones in a linear fashion. This project is not, will not, and should not be used for-profit and for commercial/business purposes.
 
