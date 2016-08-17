@@ -21,6 +21,7 @@ For this project, I dedicate my spare time to work on an educational assignment,
 
 Special thanks to those who helped with the code, mostly helping me while I am contributing to the Citro3D library, in alphabetical order:
 
+* bunnei (Citra main developer)
 * Cruel`
 * fincs (Citro3D)
 * Koopa (tester) 
@@ -31,7 +32,6 @@ Special thanks to those who helped with the code, mostly helping me while I am c
 * wedr (Citro3D contributor)
 * WinterMute (devkitARM)
 * yellows8
-* bunnei (Citra main developer)
 
 ## Instructions
 
