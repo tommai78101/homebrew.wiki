@@ -29,8 +29,8 @@ Special thanks to those who helped with the code, mostly helping me while I am c
 * smea (ctrulib)
 * Starry2001 (...gg)
 * wedr (Citro3D contributor)
-* yellows8
 * WinterMute (devkitARM)
+* yellows8
 
 ## Instructions
 
