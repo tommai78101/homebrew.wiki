@@ -483,7 +483,7 @@ Whew! That's a lot to digest for initializing Citro3D, but these 14 Steps so far
 
 ## Essential Citro3D Programming (Part 2)
 
-#### Step 15 and 20:
+#### Step 15 and 19:
 
 With all of the Citro3D initialization process out of the way, it's time for us to move on to the `main()` code. In Steps 15 ~ 20, it is all about updating the engine and rendering objects to the screen. We update the homebrew application's logic and rules, and we draw the things we want to present to the user on the screen after the update has happened.
 
@@ -559,4 +559,103 @@ The code for 3D stereoscopic effects is done as follows:
     	C3D_FrameEnd(0);
     }
 
-`C3D_FrameBegin()` is where we start our draw calls in, using the mode `C3D_FRAME_SYNCDRAW`, which tells Citro3D not to render the frame until the previous frame has finished rendering. 
+`C3D_FrameBegin()` is where we start our draw calls in, using the mode `C3D_FRAME_SYNCDRAW`, which tells Citro3D not to render the frame until the previous frame has finished rendering. `C3D_FrameEnd()` is where we stop our draw calls, and passing `0` in to say we don't have any flags to set. `C3D_FrameDrawOn()` is where we prepare the render targets. This needs to be called before we actually start drawing, which is done in `SceneRender()` that is coming up next. Otherwise, we don't have any targets (or anything) to draw to.
+
+If the `iod` value is non-zero (meaning the 3D stereoscopic effects are enabled), then we draw the other render target. And since the `iod` value is definitely non-zero at this point, we pass in a negative `iod` to the left eye and positive `iod` to the right eye, to compensate the offsets on the X axis, aligning parallel with our eyes from the origin center point between the eyes.
+
+#### Step 17:
+
+This is the code for `SceneRender()`:
+
+    	void Core::SceneRender(float interOcularDistance){
+    		//Compute projection matrix.
+    		Mtx_PerspStereoTilt(&this->projectionMatrix, 40.0f * (std::acos(-1) / 180.0f), 400.0f / 240.0f, 0.01f, 1000.0f, interOcularDistance, 2.0f);
+    		Mtx_Translate(&this->projectionMatrix, 0.0, 0.0, -10.0 + this->distZ);
+    		
+    		//Calculate model view matrix.
+    		C3D_Mtx modelView;
+    		Mtx_Identity(&modelView);
+    		Mtx_Translate(&modelView, 0.0, 0.0, -2.0 + sinf(this->angleX));
+    		Mtx_RotateX(&modelView, this->angleX, true);
+    		Mtx_RotateY(&modelView, this->angleY, true);
+    		
+    		if (interOcularDistance >= 0.0f){
+    			this->angleX += radian;
+    			this->angleY += radian;
+    		}
+    		
+    		//Update uniforms
+    		C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, this->uLoc_projection, &this->projectionMatrix);
+    		C3D_FVUnifMtx4x4(GPU_VERTEX_SHADER, this->uLoc_modelView, &modelView);
+    		
+    		//Draw the vertex buffer objects.
+    		C3D_DrawArrays(GPU_TRIANGLES, 0, vertexListSize);
+    	}
+
+All of the matrix mathematics you have learned in your linear algebra courses will apply here. I put all of the matrix math logic in this function, so it is easier to manage.
+
+To begin, we need to set the following variables:
+
+* Projection Matrix: This matrix is used to convert world space to view space.
+* View Matrix: This matrix is used to convert model space to world space.
+* Model Matrix: This matrix is used to transform the model by its position, its rotation, and its scale.
+
+I combined the model and view matrices together to form ModelView Matrix. This matrix is used when we are only moving the world around with the camera staying put.
+
+`Mtx_PerspStereoTilt()` is used to generate a perspective projection matrix, with 3D stereoscopic effects support, rotated (tilt) by 90 degrees counterclockwise on the Z axis. This tilt is used due to the Nintendo 3DS screen orientation. If you don't want to use tilt, use `Mtx_PerspStereo()`. For those using one render target, you can use the equivalent, `Mtx_Persp()` instead. If you wished to use an orthographic projection matrix, you can use `Mtx_OrthoTilt()`, or `Mtx_Ortho()` without the tilt. For more information, you can look [here](https://github.com/fincs/citro3d/tree/master/source/maths) for a list of useful matrix functions.
+
+Here, I used `Mtx_Translate()` and translate the perspective projection matrix backwards/behind by 10 units, so I can see objects near the world origin.
+
+We initialize the ModelView Matrix using `Mtx_Identity()` after declaring the `C3D_Mtx` matrix object, then calculate the ModelView matrix and have the cube object wobbling around, while rotating on the X and Y axis, using `Mtx_RotateX()` and `Mtx_RotateY()`.
+
+We checked to see if the Inter-Ocular Distance is positively non-zero. If true, we add an extra radian to both the pitch (`angleX`) and yaw (`angleY`). This is done so the left eye and the right eye will see slightly different views of the same object, creating the 3D effect, and is why we pass in a negative and positive `iod` to the left and right eye `SceneRender()`.
+
+Next, we update the matrix uniforms used in our vertex shader program. This is where the location of the uniforms are used, as mentioned earlier. Since our matrices are of size 4x4, we use `C3D_FVUnifMtx4x4()` to update.
+
+And finally, we call upon our draw call, `C3D_DrawArrays()`. This must be called after `C3D_FrameDrawOn()` that was mentioned earlier.
+
+Now, our application can now draw objects to the screen!
+
+#### Step 20:
+
+After the user wishes to quit the application, we need to handle resource deallocation and uninitialization. Go ahead and add `SceneExit()` to our `Core` class object. This is how it looks in my `core.h`:
+
+    class Core {
+    private:
+    	//Some other variables...
+    	
+    	//Functions
+    	void Initialize();
+    	void SceneInitialize();
+    	void SceneRender(float interOcularDistance);
+    	void SceneExit();
+    	
+    public:
+    	Core(Output* output);
+    	~Core();
+    	void Update(u32 keyDown);
+    	void Render();
+    };
+
+And this is the `SceneExit()` code:
+
+    void Core::SceneExit(){
+    	this->output->print("Exiting scene.");
+    	
+    	//Free vertex buffer object.
+    	linearFree(this->vbo_data);
+    	
+    	//Free shader program
+    	shaderProgramFree(&this->program);
+    	DVLB_Free(this->vertexShader_dvlb);
+    }
+
+For our vertex buffer object data, we used `linearAlloc()` to allocate memory for us to store the vertex data. Now, we want to free the resource up. We use `linearFree()` to handle this.
+
+We also have a shader program and the `DVLB_s` object that we created when initializing our homebrew application. We free them using `shaderProgramFree()` and `DVLB_Free()`, respectively.
+
+`SceneExit()` should be placed just before `gfxExit()` is called outside of our main loop, so the resources all fully freed up before our graphics chipset handle is de-initialized.
+
+And that is all for Version 002. You have successfully shown off an object in an empty world, on your screen, with 3D stereoscopic effects. Try it out and see what you can do with it.
+
+See you for the next lesson!
