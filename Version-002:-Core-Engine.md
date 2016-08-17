@@ -561,7 +561,7 @@ The code for 3D stereoscopic effects is done as follows:
 
 `C3D_FrameBegin()` is where we start our draw calls in, using the mode `C3D_FRAME_SYNCDRAW`, which tells Citro3D not to render the frame until the previous frame has finished rendering. `C3D_FrameEnd()` is where we stop our draw calls, and passing `0` in to say we don't have any flags to set. `C3D_FrameDrawOn()` is where we prepare the render targets. This needs to be called before we actually start drawing, which is done in `SceneRender()` that is coming up next. Otherwise, we don't have any targets (or anything) to draw to.
 
-If the `iod` value is non-zero (meaning the 3D stereoscopic effects are enabled), then we draw the other render target. And since the `iod` value is definitely non-zero at this point, we pass in a negative `iod` to the left eye and positive `iod` to the right eye, to compensate the offsets on the X axis, aligning parallel with our eyes from the origin center point between the eyes (a.k.a., the center of your eyebrows is the origin center point).
+If the `iod` value is non-zero (meaning the 3D stereoscopic effects are enabled), then we draw the other render target. And since the `iod` value is definitely non-zero at this point, we pass in a negative `iod` to the left eye and positive `iod` to the right eye, to compensate the offsets on the X axis, aligning parallel with our eyes from the origin center point between the eyes (a.k.a., the center point in between your eyebrows is the origin center point).
 
 #### Step 17:
 
