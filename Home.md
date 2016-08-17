@@ -31,6 +31,7 @@ Special thanks to those who helped with the code, mostly helping me while I am c
 * wedr (Citro3D contributor)
 * WinterMute (devkitARM)
 * yellows8
+* bunnei (Citra main developer)
 
 ## Instructions
 
