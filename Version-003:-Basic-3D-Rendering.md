@@ -49,3 +49,4 @@ A nice little thing that Github provides is a feature to compare previous commit
 
 Some of the significant changes made were the modification of the `Makefile`, adding code to the `Core` engine, and creating new code for the `Engine` and `Entity` classes. For the `Core` engine, it makes sense to add a bit more code to our PICA200 shader code, therefore, we will cover this later on.
 
+## To be Continued...
