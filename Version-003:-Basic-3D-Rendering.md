@@ -39,3 +39,13 @@ Since the Makefile is a bit customized, here is a table for specific `make` comm
 |make sideload|Generates 3DSX file, then netloads to your Nintendo 3DS device.|Requires Homebrew Launcher v1.1.0|
 |make citra|Generates 3DSX file, then launches the application via Citra emulator.|Requires Citra 3DS emulator. Make sure to change filepath in Makefile.|
 
+***
+
+## Restructuring the Code
+
+In this next lesson, we are to separate some common `Core` engine code into their own independent classes. These classes will help make the distinction more clear, and give the code a nice clean-up. In other words, we are refactoring our code, so we can expand further on its functionalities.
+
+A nice little thing that Github provides is a feature to compare previous commits. [Here is the official Github Help article](https://help.github.com/articles/comparing-commits-across-time/) that discusses about this feature. And [here](https://github.com/tommai78101/homebrew/compare/99a7b52511d61cbcf88a2c459ab0a7704d62bf41...eed1d0621d22f6b9fc22f2ae54126b1aa9b1fcf8) is where you can see the changes I did.
+
+Some of the significant changes made were the modification of the `Makefile`, adding code to the `Core` engine, and creating new code for the `Engine` and `Entity` classes. For the `Core` engine, it makes sense to add a bit more code to our PICA200 shader code, therefore, we will cover this later on.
+
