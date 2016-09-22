@@ -528,7 +528,7 @@ Note in here, I did not directly print out the values, and resorted to using `st
 
 With the main loop set in stone, we move on to work on the `Core` engine rendering. We do not focus on `Core` engine updates at this time.
 
-#### Step 16:
+#### Step 16 and 18:
 
 If we are to display objects to our screen, we need to initiate rendering to our render targets. We have two render targets, for the left eye and the right eye, that are available when we initialize them. I'm assuming you have two render targets, and the following section shows how to handle 3D stereoscopic effects by using the two render targets. If you are using only one render target, you may wish to skip ahead.
 
